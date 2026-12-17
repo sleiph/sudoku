@@ -3,6 +3,14 @@
 Jogo de sudoku criado pra aprender a usar o godot, algoritmo usado pra criar a matriz de números, copiado do https://www.geeksforgeeks.org/program-sudoku-generator/
 
 
+## Como subir o projeto web
+
+```shell
+cd web
+python3 -m http.server 7777
+```
+
+
 ## Fazer
 
 - build pra linux

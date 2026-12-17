@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Jogue Sudoku no navegador.">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <main class="page">
+    <section class="game-card" aria-label="Jogo Sudoku">
+      <div class="game-toolbar">
+        <span>Jogar</span>
+        <button id="fullscreen" type="button" aria-label="Jogar em tela cheia">Tela cheia</button>
+      </div>
+      <div class="game-frame" id="game-frame">
+        <iframe src="ontqsu.exe.html" title="Sudoku" allow="fullscreen; gamepad" allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+  <script>
+    const frame = document.querySelector('#game-frame');
+    document.querySelector('#fullscreen').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await frame.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (error) {
+        console.error('Não foi possível abrir em tela cheia:', error);
+      }
+    });
+  </script>
+</body>
+</html>
