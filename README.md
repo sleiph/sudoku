@@ -16,6 +16,7 @@ python3 -m http.server 7777
 - build pra linux
 - contador de tempo
 - cores diferentes pra cada numero
+    * cores diferentes pra números autopreenchido e preenchidos pelo usuário
 - submenu que deixa escolher o numero quando clica com o direito/controle
 - selecionar mais de um nodo
     * tela de vitoria
