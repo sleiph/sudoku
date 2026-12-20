@@ -10,9 +10,9 @@ var visivel: bool = false
 
 var ctrl_pressed: bool = false
 
-var tex_normal: String = "res://sprites/fundonodob.png"
-var tex_disab: String = "res://sprites/fundonodod.png"
-var tex_press: String = "res://sprites/fundonodoa.png"
+var tex_normal: String = "res://assets/sprites/nodo/fundo_nodo_b.png"
+var tex_disab: String = "res://assets/sprites/nodo/fundo_nodo_d.png"
+var tex_press: String = "res://assets/sprites/nodo/fundo_nodo_a.png"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

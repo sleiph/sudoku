@@ -14,6 +14,7 @@ Mudanças posteriores à v0.12.
 
 ### Interno
 - Pastas reorganizadas em `projeto/` (jogo Godot) e `web/` (build web).
+- Assets agrupados em `projeto/assets/` (`fontes/` e `sprites/` separados em `numeros`, `titulo`, `botoes`, `nodo` e `ui`) e nomes em snake_case (`sprite_nodo.gd`, `fundo_nodo_a.png`, `botao_1.png`...).
 
 ## [v0.12] - 2024-12-21
 

@@ -1,7 +1,7 @@
 extends Sprite2D
 
 
-var tex_path: String = "res://sprites/%s.png"
+var tex_path: String = "res://assets/sprites/numeros/%s.png"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
