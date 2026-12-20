@@ -8,6 +8,7 @@ Mudanças posteriores à v0.12.
 
 ### Adicionado
 - Destaque de todas as células com o mesmo número do selecionado.
+- Contador de tempo (MM:SS) no topo do jogo, usando os sprites de números; zera ao iniciar nova partida e para quando ela termina (#1).
 
 ### Alterado
 - Mais contraste entre as cores das células: seleção em azul forte, mesmo número em âmbar, números fixos em rosa mais saturado e células vazias em creme mais claro.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://si2p10020ukd"]
+[gd_scene load_steps=19 format=3 uid="uid://si2p10020ukd"]
 
 [ext_resource type="Script" path="res://scripts/jogo.gd" id="1_5u4bj"]
 [ext_resource type="Texture2D" uid="uid://b7jnuyiibfxh" path="res://assets/sprites/ui/vida.png" id="2_om2ta"]
@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://cxoy6hcm42yxi" path="res://assets/sprites/numeros/7.png" id="10_rlyc7"]
 [ext_resource type="Texture2D" uid="uid://oqkno1aly52t" path="res://assets/sprites/numeros/8.png" id="11_vcet8"]
 [ext_resource type="Texture2D" uid="uid://bhx6q37t8d7ka" path="res://assets/sprites/numeros/9.png" id="12_s33dc"]
+
+[ext_resource type="Script" path="res://scripts/tempo.gd" id="13_tempo"]
 
 [node name="jogo" type="Node2D"]
 visible = false
@@ -52,6 +54,11 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_om2ta")
 centered = false
 script = ExtResource("3_i568i")
+
+[node name="tempo" type="Node2D" parent="interface"]
+modulate = Color(0.188235, 0.0941176, 0.188235, 1)
+position = Vector2(300, 21)
+script = ExtResource("13_tempo")
 
 [node name="completos" type="Node2D" parent="interface"]
 modulate = Color(0.188235, 0.0941176, 0.188235, 1)

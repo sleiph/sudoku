@@ -5,6 +5,8 @@ extends Node
 
 @onready var completos: Node = get_node("interface/completos")
 
+@onready var tempo: Node = get_node("interface/tempo")
+
 @onready var menu_node: Node = get_node("../menu")
 
 @onready var nodos_path: String = "Linha%s/Node2D%s%s"
@@ -27,6 +29,7 @@ func comeca_jogo(tamanho: int, faltantes: int) -> void:
 	inicia_tabuleiro(tamanho, faltantes)
 	popula_nodos()
 	checa_completos()
+	tempo.inicia()
 
 func inicia_arrays() -> void:
 	linhas = [
@@ -187,9 +190,11 @@ func get_sequencia(i: int, j: int) -> Array[NodePath]:
 	return [ant_node, prx_node]
 
 func game_over() -> void:
+	tempo.para()
 	menu_node.esconde_jogo()
 
 func vitoria() -> void:
+	tempo.para()
 	menu_node.esconde_jogo()
 
 func carrega_vidas() -> void:
