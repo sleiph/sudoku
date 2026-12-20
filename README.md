@@ -43,4 +43,4 @@ Subtítulo - [VT323](https://fonts.google.com/specimen/VT323)
 
 - 696x792
 
-![vida 1](/sprites/vida.png)![vida 2](/sprites/vida.png)![vida 3](/sprites/vida.png)
+![vida 1](/projeto/sprites/vida.png)![vida 2](/projeto/sprites/vida.png)![vida 3](/projeto/sprites/vida.png)

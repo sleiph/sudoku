@@ -1,0 +1,29 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## [Não lançado]
+
+Mudanças posteriores à v0.1.
+
+### Adicionado
+- Destaque de todas as células com o mesmo número do selecionado.
+
+### Alterado
+- Mais contraste entre as cores das células: seleção em azul forte, mesmo número em âmbar, números fixos em rosa mais saturado e células vazias em creme mais claro.
+
+### Interno
+- Pastas reorganizadas em `projeto/` (jogo Godot) e `web/` (build web).
+
+## [v0.1] - 2024-12-21
+
+Versão publicada nas [releases](https://github.com/sleiph/sudoku/releases/tag/exe).
+
+### Adicionado
+- Checagem de término de jogo.
+- Menu inicial.
+- Escolha de dificuldade.
+- Primeira versão jogável de sudoku em Godot, com vidas e notas.
+
+### Corrigido
+- Erro no modo fácil.
