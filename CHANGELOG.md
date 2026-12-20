@@ -4,7 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
-Mudanças posteriores à v0.1.
+Mudanças posteriores à v0.12.
 
 ### Adicionado
 - Destaque de todas as células com o mesmo número do selecionado.
@@ -15,9 +15,9 @@ Mudanças posteriores à v0.1.
 ### Interno
 - Pastas reorganizadas em `projeto/` (jogo Godot) e `web/` (build web).
 
-## [v0.1] - 2024-12-21
+## [v0.12] - 2024-12-21
 
-Versão publicada nas [releases](https://github.com/sleiph/sudoku/releases/tag/exe).
+Versão publicada nas [releases](https://github.com/sleiph/sudoku/releases/tag/v0.12).
 
 ### Adicionado
 - Checagem de término de jogo.

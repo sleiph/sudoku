@@ -11,28 +11,6 @@ python3 -m http.server 7777
 ```
 
 
-## Fazer
-
-- build pra linux
-- contador de tempo
-- cores diferentes pra cada numero
-    * cores diferentes pra números autopreenchido e preenchidos pelo usuário
-- submenu que deixa escolher o numero quando clica com o direito/controle
-- selecionar mais de um nodo
-    * tela de vitoria
-    * tela de game-over
-
-    * destacar mais o nodo em foco
-    * destacar também os nodos desabilitados
-
-- ctrl+z e ctrl+shift+z
-- opção pra tirar todas as notas automaticamente
-- botão pra adicionar automaticamente todas as notas possíveis pra um número no modo fácil
-- no fácil e médio tirar as notas impossíveis automaticamente
-- vidas infinitas no modo fácil
-- se já tiver o número na linha/coluna/quadrante, não perder vidas se tentar preencher, só alertar o usuário q já existe
-
-
 ## Fontes
 
 Título e Jogo - Feita à mão
