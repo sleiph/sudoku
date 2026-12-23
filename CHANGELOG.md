@@ -17,6 +17,8 @@ Mudanças posteriores à v0.12.
 - Mais contraste entre as cores das células: seleção em azul forte, mesmo número em âmbar, números fixos em rosa mais saturado e células vazias em creme mais claro.
 
 ### Interno
+- Limpeza de scripts seguindo recomendações do Godot: texturas com `preload`, teclas lidas por `keycode` em `_unhandled_key_input`, tipos `bool` corretos, sem variável sombreada nem `_ready`/`_process` vazios, e `jogo.gd` navega as células por uma grade em vez de caminhos em texto.
+- Corrigido: a lista de células do `jogo.gd` crescia a cada nova partida (agora é limpa antes de repopular).
 - Pastas reorganizadas em `projeto/` (jogo Godot) e `web/` (build web).
 - Assets agrupados em `projeto/assets/` (`fontes/` e `sprites/` separados em `numeros`, `titulo`, `botoes`, `nodo` e `ui`) e nomes em snake_case (`sprite_nodo.gd`, `fundo_nodo_a.png`, `botao_1.png`...).
 

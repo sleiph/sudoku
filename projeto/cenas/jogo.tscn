@@ -22,7 +22,6 @@
 
 [node name="jogo" type="Node2D"]
 visible = false
-position = Vector2(24, 96)
 script = ExtResource("1_5u4bj")
 
 [node name="interface" type="Node2D" parent="."]

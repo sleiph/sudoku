@@ -8,15 +8,15 @@ var pressed: bool = false
 var editavel: bool = true
 var visivel: bool = false
 
-var ctrl_pressed: bool = false
+const TEX_NORMAL: Texture2D = preload("res://assets/sprites/nodo/fundo_nodo_b.png")
+const TEX_PRESS: Texture2D = preload("res://assets/sprites/nodo/fundo_nodo_a.png")
 
-var tex_normal: String = "res://assets/sprites/nodo/fundo_nodo_b.png"
-var tex_disab: String = "res://assets/sprites/nodo/fundo_nodo_d.png"
-var tex_press: String = "res://assets/sprites/nodo/fundo_nodo_a.png"
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
+const TECLAS_NUMEROS: Dictionary = {
+	KEY_1: 1, KEY_2: 2, KEY_3: 3, KEY_4: 4, KEY_5: 5,
+	KEY_6: 6, KEY_7: 7, KEY_8: 8, KEY_9: 9,
+	KEY_KP_1: 1, KEY_KP_2: 2, KEY_KP_3: 3, KEY_KP_4: 4, KEY_KP_5: 5,
+	KEY_KP_6: 6, KEY_KP_7: 7, KEY_KP_8: 8, KEY_KP_9: 9,
+}
 
 func _on_estado_focus_entered() -> void:
 	if visivel:
@@ -28,16 +28,14 @@ func _on_estado_focus_entered() -> void:
 func _on_estado_focus_exited() -> void:
 	pressed = false
 
-func _input(ev: InputEvent) -> void:
-	if (ev is InputEventKey):
-		if editavel and pressed:
-			if ev.as_text_keycode()=='Ctrl':
-				ctrl_pressed = ev.is_pressed()
-			elif ev.is_released():
-				if ctrl_pressed:
-					input_notas(ev)
-				else:
-					input_principal(ev)
+func _unhandled_key_input(ev: InputEvent) -> void:
+	var tecla := ev as InputEventKey
+	if tecla == null or not editavel or not pressed or not tecla.is_released():
+		return
+	if tecla.ctrl_pressed:
+		input_notas(tecla)
+	else:
+		input_principal(tecla)
 
 func input_principal(ev: InputEventKey) -> void:
 	var input: int = get_input(ev)
@@ -50,28 +48,9 @@ func input_principal(ev: InputEventKey) -> void:
 			jogo.dano()
 
 func get_input(ev: InputEventKey) -> int:
-	match ev.as_text_keycode():
-		'1', 'Kp 1', 'Ctrl+Kp 1':
-			return 1
-		'2', 'Kp 2', 'Ctrl+Kp 2':
-			return 2
-		'3', 'Kp 3', 'Ctrl+Kp 3':
-			return 3
-		'4', 'Kp 4', 'Ctrl+Kp 4':
-			return 4
-		'5', 'Kp 5', 'Ctrl+Kp 5':
-			return 5
-		'6', 'Kp 6', 'Ctrl+Kp 6':
-			return 6
-		'7', 'Kp 7', 'Ctrl+Kp 7':
-			return 7
-		'8', 'Kp 8', 'Ctrl+Kp 8':
-			return 8
-		'9', 'Kp 9', 'Ctrl+Kp 9':
-			return 9
-		'Delete', 'Backspace', 'Ctrl+Delete':
-			return -1
-	return 0
+	if ev.keycode in [KEY_DELETE, KEY_BACKSPACE]:
+		return -1
+	return TECLAS_NUMEROS.get(ev.keycode, 0)
 
 func input_notas(ev: InputEventKey) -> void:
 	var input: int = get_input(ev)
@@ -81,7 +60,7 @@ func input_notas(ev: InputEventKey) -> void:
 	if input == -1:
 		$notas.remove_notas()
 
-func carregar_nodo(numero: int, v: int, vizinhos: Array[NodePath], sequencia: Array[NodePath], nodo_jogo: Node) -> void:
+func carregar_nodo(numero: int, v: bool, vizinhos: Array[NodePath], sequencia: Array[NodePath], nodo_jogo: Node) -> void:
 	n = numero
 	jogo = nodo_jogo
 	editavel = !v
@@ -97,8 +76,8 @@ func carregar_nodo(numero: int, v: int, vizinhos: Array[NodePath], sequencia: Ar
 	preenche_vizinhos(vizinhos)
 	preenche_sequencia(sequencia)
 
-func preenche_valor(n: int):
-	if n > 0:
+func preenche_valor(valor: int) -> void:
+	if valor > 0:
 		editavel = false
 		$notas.remove_notas()
 		visivel = true
@@ -121,12 +100,7 @@ func checa_input(input: int) -> bool:
 	return input == n
 
 func destaca(s: int) -> void:
-	if (s == n):
-		if visivel:
-			var tex: Resource = load(tex_press)
-			$estado.set_texture_normal(tex)
-			$estado.DRAW_NORMAL
-			return
-	var tex: Resource = load(tex_normal)
-	$estado.set_texture_normal(tex)
-	$estado.DRAW_NORMAL
+	if s == n and visivel:
+		$estado.set_texture_normal(TEX_PRESS)
+	else:
+		$estado.set_texture_normal(TEX_NORMAL)

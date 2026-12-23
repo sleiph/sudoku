@@ -9,8 +9,7 @@ extends Node
 
 @onready var menu_node: Node = get_node("../menu")
 
-@onready var nodos_path: String = "Linha%s/Node2D%s%s"
-
+var grade: Array[Array] = []
 var linhas: Array[Array]
 var visibilidade: Array[Array]
 var nodos: Array[Node]
@@ -19,9 +18,14 @@ var n: int = 0
 var srn: int = 0
 var n_selec: int = 0
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	monta_grade()
+
+# Agrupa as células em grade[linha][coluna], sem depender dos nomes dos nós.
+func monta_grade() -> void:
+	for linha in get_children():
+		if linha.get_child_count() > 0 and linha.get_child(0).has_method("carregar_nodo"):
+			grade.push_back(linha.get_children())
 
 func comeca_jogo(tamanho: int, faltantes: int) -> void:
 	inicia_arrays()
@@ -137,57 +141,29 @@ func removeDigitos(k: int) -> void:
 			visibilidade[i][j] = 0
 
 func popula_nodos() -> void:
+	nodos.clear()
 	for i in 9:
 		for j in 9:
-			var caminho_nodo: String = nodos_path % [(i+1), (i+1), (j+1)]
-			var nodo: Node = get_node(caminho_nodo)
+			var nodo: Node = grade[i][j]
 			var vizinhos: Array[NodePath] = get_vizinhos(i, j)
 			var sequencia: Array[NodePath] = get_sequencia(i, j)
-			nodo.carregar_nodo(linhas[i][j], visibilidade[i][j], vizinhos, sequencia, self)
+			nodo.carregar_nodo(linhas[i][j], visibilidade[i][j] == 1, vizinhos, sequencia, self)
 			nodos.push_back(nodo)
 
 func get_vizinhos(i: int, j: int) -> Array[NodePath]:
-	var ver: int = i+1
-	var hor: int = j+1
+	var esq: Node = grade[i][(j+8) % 9]
+	var dir: Node = grade[i][(j+1) % 9]
+	var topo: Node = grade[(i+8) % 9][j]
+	var baixo: Node = grade[(i+1) % 9][j]
 	
-	var indEsq: int = j if j>0 else 9
-	var indDir: int = hor+1 if hor<9 else 1
-	var indTop: int = i if i>0 else 9
-	var indBot: int = ver+1 if ver<9 else 1
-	
-	var caminho_esq: String = nodos_path % [ver, ver, indEsq]
-	var caminho_dir: String = nodos_path % [ver, ver, indDir]
-	var caminho_top: String = nodos_path % [indTop, indTop, hor]
-	var caminho_bot: String = nodos_path % [indBot, indBot, hor]
-	
-	var esqNode: NodePath = get_node(caminho_esq).get_estado()
-	var dirNode: NodePath = get_node(caminho_dir).get_estado()
-	var topNode: NodePath = get_node(caminho_top).get_estado()
-	var botNode: NodePath = get_node(caminho_bot).get_estado()
-	
-	return [esqNode, dirNode, topNode, botNode]
+	return [esq.get_estado(), dir.get_estado(), topo.get_estado(), baixo.get_estado()]
 
 func get_sequencia(i: int, j: int) -> Array[NodePath]:
+	var indice: int = i*9 + j
+	var ant: Node = grade[((indice+80) % 81) / 9][((indice+80) % 81) % 9]
+	var prx: Node = grade[((indice+1) % 81) / 9][((indice+1) % 81) % 9]
 	
-	var indVerAnt: int = i+1
-	var indVerPrx: int = i+1
-	var indAnt: int = j
-	var indPrx: int = j+2
-	
-	if j==0:
-		indVerAnt = indVerAnt-1 if i>0 else 9
-		indAnt = 9
-	elif j==8:
-		indVerPrx = indVerPrx+1 if i<8 else 1
-		indPrx = 1
-	
-	var caminho_ant: String = nodos_path % [indVerAnt, indVerAnt, indAnt]
-	var caminho_prx: String = nodos_path % [indVerPrx, indVerPrx, indPrx]
-	
-	var ant_node: NodePath = get_node(caminho_ant).get_estado()
-	var prx_node: NodePath = get_node(caminho_prx).get_estado()
-	
-	return [ant_node, prx_node]
+	return [ant.get_estado(), prx.get_estado()]
 
 func game_over() -> void:
 	tempo.para()

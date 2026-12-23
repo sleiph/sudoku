@@ -35,7 +35,6 @@ font = ExtResource("9_q4rgk")
 font_size = 36
 
 [node name="menu" type="Node2D"]
-position = Vector2(24, 72)
 script = ExtResource("1_nho4d")
 
 [node name="titulo" type="Node2D" parent="."]

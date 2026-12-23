@@ -14,5 +14,7 @@ texture = ExtResource("1_m7xp7")
 centered = false
 
 [node name="jogo" parent="." instance=ExtResource("2_lg1b6")]
+position = Vector2(24, 96)
 
 [node name="menu" parent="." instance=ExtResource("3_p2e85")]
+position = Vector2(24, 72)
