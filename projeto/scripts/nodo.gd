@@ -89,6 +89,10 @@ func carregar_nodo(numero: int, v: int, vizinhos: Array[NodePath], sequencia: Ar
 	$notas.remove_notas()
 	$inicial.preenche(numero, v)
 	$variavel.preenche(numero, false)
+	if numero > 0:
+		var cor: Color = $notas.cor_numero(numero)
+		$variavel.self_modulate = cor
+		$inicial.self_modulate = cor.darkened(0.2)
 	$estado.disabled = !editavel
 	preenche_vizinhos(vizinhos)
 	preenche_sequencia(sequencia)

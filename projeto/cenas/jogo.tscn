@@ -519,3 +519,19 @@ rotation = 1.5708
 scale = Vector2(2, 3)
 texture = ExtResource("5_fbus5")
 centered = false
+
+[node name="borda_direita" type="ColorRect" parent="."]
+z_index = 1
+offset_left = 648.0
+offset_right = 651.0
+offset_bottom = 651.0
+mouse_filter = 2
+color = Color(0.52, 0.35, 0.36, 1)
+
+[node name="borda_inferior" type="ColorRect" parent="."]
+z_index = 1
+offset_top = 648.0
+offset_right = 651.0
+offset_bottom = 651.0
+mouse_filter = 2
+color = Color(0.52, 0.35, 0.36, 1)

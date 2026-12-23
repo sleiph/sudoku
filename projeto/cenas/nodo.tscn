@@ -34,7 +34,7 @@ centered = false
 script = ExtResource("3_lir3l")
 
 [node name="frame" type="Sprite2D" parent="."]
-self_modulate = Color(0.941176, 0.784314, 0.705882, 1)
+self_modulate = Color(0.65, 0.45, 0.47, 1)
 z_index = -1
 texture_filter = 1
 scale = Vector2(3, 3)

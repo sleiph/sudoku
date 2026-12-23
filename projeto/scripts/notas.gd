@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 
 @onready var notas: Array[Node] = [
@@ -17,3 +17,6 @@ func remove_notas() -> void:
 	for nota in notas:
 		nota.set_visivel(false)
 	visibilidades = [false,false,false,false,false,false,false,false,false]
+
+func cor_numero(n: int) -> Color:
+	return modulate * notas[n-1].self_modulate

@@ -11,6 +11,9 @@ Mudanças posteriores à v0.12.
 - Contador de tempo (MM:SS) no topo do jogo, usando os sprites de números; zera ao iniciar nova partida e para quando ela termina (#1).
 
 ### Alterado
+- Cada número do tabuleiro agora tem uma cor própria, a mesma usada nos rascunhos (#2).
+- Linhas divisórias entre células mais escuras, para separar melhor células vizinhas de mesma cor.
+- Borda direita e inferior do tabuleiro, que não eram desenhadas.
 - Mais contraste entre as cores das células: seleção em azul forte, mesmo número em âmbar, números fixos em rosa mais saturado e células vazias em creme mais claro.
 
 ### Interno
