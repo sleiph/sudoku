@@ -1,0 +1,95 @@
+name: pipeline
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  GODOT_VERSAO: "4.8"
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # precisa das tags pra calcular a versão
+
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSAO }}
+
+      - name: Baixar Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/$GODOT_VERSAO-stable
+          curl -fsSLO $base/Godot_v$GODOT_VERSAO-stable_linux.x86_64.zip
+          curl -fsSLO $base/Godot_v$GODOT_VERSAO-stable_export_templates.tpz
+          mkdir -p ~/godot ~/.local/share/godot/export_templates
+          unzip -q Godot_v$GODOT_VERSAO-stable_linux.x86_64.zip -d ~/godot
+          mv ~/godot/Godot_v$GODOT_VERSAO-stable_linux.x86_64 ~/godot/godot
+          unzip -q Godot_v$GODOT_VERSAO-stable_export_templates.tpz
+          mv templates ~/.local/share/godot/export_templates/$GODOT_VERSAO.stable
+          rm Godot_v*
+
+      - name: Importar e testar
+        run: |
+          ~/godot/godot --headless --path projeto --import
+          ~/godot/godot --headless --path projeto -s res://tests/run_tests.gd
+
+      - name: Decidir se publica
+        if: github.event_name == 'push'
+        run: |
+          # só publica se tiver algum item em "Não lançado"
+          if awk '/^## \[Não lançado\]/{f=1;next} /^## \[/{f=0} f && /^- /{achou=1} END{exit !achou}' CHANGELOG.md; then
+            ultima=$(git tag -l 'v[0-9]*' --sort=-v:refname | head -n1)
+            echo "VERSAO=${ultima%.*}.$(( ${ultima##*.} + 1 ))" >> "$GITHUB_ENV"
+          fi
+
+      - name: Exportar web, Linux e Windows
+        if: env.VERSAO != ''
+        run: |
+          godot=~/godot/godot
+          mkdir -p build/linux build/windows
+          $godot --headless --path projeto --export-release Web "$PWD/web/ontqsu.exe.html"
+          $godot --headless --path projeto --export-release Linux "$PWD/build/linux/sudoku.x86_64"
+          $godot --headless --path projeto --export-release ontqsu "$PWD/build/windows/ontqsu.exe"
+          zip -qj build/${VERSAO}_web.zip web/ontqsu.exe.*
+          zip -qj build/${VERSAO}_linux.zip build/linux/*
+          zip -qj build/${VERSAO}_windows.zip build/windows/*
+
+      - name: Changelog, commit, tag e release
+        if: env.VERSAO != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed -i "/^Mudanças posteriores à /,+1d" CHANGELOG.md
+          sed -i "s/^## \[Não lançado\]/&\n\n## [$VERSAO] - $(date +%F)/" CHANGELOG.md
+          awk -v t="## [$VERSAO]" 'index($0,t)==1{f=1;next} /^## \[/{f=0} f' CHANGELOG.md > build/notas.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md web
+          git commit -m "chore: release $VERSAO"
+          git tag "$VERSAO"
+          git push --atomic origin HEAD:main "$VERSAO"
+          gh release create "$VERSAO" build/*.zip --title "$VERSAO" --notes-file build/notas.md
+
+      - name: Avisar falha
+        if: failure() && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Pipeline falhou em ${GITHUB_SHA::7}" \
+            --body "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

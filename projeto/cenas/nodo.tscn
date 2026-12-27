@@ -1,22 +1,22 @@
-[gd_scene load_steps=10 format=3 uid="uid://db8lc7ksnviwf"]
+[gd_scene format=3 uid="uid://db8lc7ksnviwf"]
 
-[ext_resource type="Script" path="res://scripts/nodo.gd" id="1_eyrne"]
-[ext_resource type="Texture2D" uid="uid://dmvi8xxty1sc1" path="res://assets/sprites/numeros/1.png" id="1_h0p15"]
+[ext_resource type="Script" uid="uid://c2w6joupoev5p" path="res://scripts/nodo.gd" id="1_eyrne"]
+[ext_resource type="Texture2D" uid="uid://gbafhxyj5lmt" path="res://assets/sprites/numeros/1.png" id="1_h0p15"]
 [ext_resource type="PackedScene" uid="uid://by7vr3mu4qaip" path="res://cenas/palpites.tscn" id="2_01l1s"]
-[ext_resource type="Script" path="res://scripts/sprite_nodo.gd" id="3_lir3l"]
-[ext_resource type="Texture2D" uid="uid://ct78c78veae5q" path="res://assets/sprites/nodo/frame.png" id="13_4q34h"]
-[ext_resource type="Texture2D" uid="uid://lutw8upbnr5n" path="res://assets/sprites/nodo/fundo_nodo_a.png" id="15_0i1ls"]
-[ext_resource type="Texture2D" uid="uid://cqeops4x2spxm" path="res://assets/sprites/nodo/fundo_nodo_d.png" id="15_fp06x"]
-[ext_resource type="Texture2D" uid="uid://ds8rsn6ores8j" path="res://assets/sprites/nodo/fundo_nodo_b.png" id="16_y7713"]
-[ext_resource type="Texture2D" uid="uid://bfb7gft0po2w8" path="res://assets/sprites/nodo/fundo_nodo_c.png" id="17_mao23"]
+[ext_resource type="Script" uid="uid://pamq3r7qaqqm" path="res://scripts/sprite_nodo.gd" id="3_lir3l"]
+[ext_resource type="Texture2D" uid="uid://cpfldwilce0so" path="res://assets/sprites/nodo/frame.png" id="13_4q34h"]
+[ext_resource type="Texture2D" uid="uid://dqrm4pgwkpndt" path="res://assets/sprites/nodo/fundo_nodo_a.png" id="15_0i1ls"]
+[ext_resource type="Texture2D" uid="uid://dnx5k8rgdofgl" path="res://assets/sprites/nodo/fundo_nodo_d.png" id="15_fp06x"]
+[ext_resource type="Texture2D" uid="uid://kcec671vosvm" path="res://assets/sprites/nodo/fundo_nodo_b.png" id="16_y7713"]
+[ext_resource type="Texture2D" uid="uid://bl0l6a8yg40he" path="res://assets/sprites/nodo/fundo_nodo_c.png" id="17_mao23"]
 
-[node name="nodo" type="Node2D"]
+[node name="nodo" type="Node2D" unique_id=1064689403]
 script = ExtResource("1_eyrne")
 
-[node name="notas" parent="." instance=ExtResource("2_01l1s")]
+[node name="notas" parent="." unique_id=1874555416 instance=ExtResource("2_01l1s")]
 modulate = Color(1, 1, 1, 1)
 
-[node name="inicial" type="Sprite2D" parent="."]
+[node name="inicial" type="Sprite2D" parent="." unique_id=299398519]
 self_modulate = Color(0.196078, 0.235294, 0.27451, 1)
 z_index = 2
 texture_filter = 1
@@ -25,7 +25,7 @@ texture = ExtResource("1_h0p15")
 centered = false
 script = ExtResource("3_lir3l")
 
-[node name="variavel" type="Sprite2D" parent="."]
+[node name="variavel" type="Sprite2D" parent="." unique_id=868427270]
 self_modulate = Color(0.25098, 0.25098, 0.360784, 1)
 z_index = 1
 texture_filter = 1
@@ -33,7 +33,7 @@ scale = Vector2(3, 3)
 centered = false
 script = ExtResource("3_lir3l")
 
-[node name="frame" type="Sprite2D" parent="."]
+[node name="frame" type="Sprite2D" parent="." unique_id=698985055]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
 z_index = -1
 texture_filter = 1
@@ -41,7 +41,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("13_4q34h")
 centered = false
 
-[node name="estado" type="TextureButton" parent="."]
+[node name="estado" type="TextureButton" parent="." unique_id=361804828]
 z_index = -2
 offset_right = 24.0
 offset_bottom = 24.0

@@ -1,54 +1,54 @@
-[gd_scene load_steps=31 format=3 uid="uid://ctngljvj7uu8l"]
+[gd_scene format=3 uid="uid://ctngljvj7uu8l"]
 
-[ext_resource type="Script" path="res://scripts/menu.gd" id="1_nho4d"]
-[ext_resource type="Texture2D" uid="uid://cmjymnrwgoiss" path="res://assets/sprites/titulo/o.png" id="2_bnjfe"]
-[ext_resource type="Texture2D" uid="uid://ip7xwmpheocb" path="res://assets/sprites/titulo/n.png" id="3_catpr"]
-[ext_resource type="Texture2D" uid="uid://cvujq42y32ke2" path="res://assets/sprites/titulo/t.png" id="4_35ox8"]
-[ext_resource type="Texture2D" uid="uid://byqqkeb7gn3ua" path="res://assets/sprites/titulo/q.png" id="5_c3jy6"]
-[ext_resource type="Texture2D" uid="uid://bkd8meim1xkcs" path="res://assets/sprites/titulo/s.png" id="6_676n4"]
-[ext_resource type="Texture2D" uid="uid://bqmvv8ae2xqcb" path="res://assets/sprites/titulo/u.png" id="7_yfl0a"]
-[ext_resource type="Texture2D" uid="uid://cqe7je74ryiun" path="res://assets/sprites/ui/separador.png" id="8_feblo"]
-[ext_resource type="FontFile" uid="uid://bciglvsydgew6" path="res://assets/fontes/VT323-Regular.ttf" id="9_q4rgk"]
-[ext_resource type="Texture2D" uid="uid://247kdifhsjv3" path="res://assets/sprites/botoes/botao_2.png" id="10_qbsmg"]
-[ext_resource type="Texture2D" uid="uid://bw6q4jaumi0g0" path="res://assets/sprites/botoes/botao_3.png" id="11_pcdid"]
-[ext_resource type="Texture2D" uid="uid://cxp0bcdg321e" path="res://assets/sprites/botoes/botao_8.png" id="12_io86p"]
-[ext_resource type="Texture2D" uid="uid://cxmvccqaml2hq" path="res://assets/sprites/botoes/botao_6.png" id="13_gaafs"]
-[ext_resource type="Texture2D" uid="uid://dxgeesik1xsos" path="res://assets/sprites/botoes/botao_1.png" id="14_5aar0"]
-[ext_resource type="Texture2D" uid="uid://jvyil4nkq11" path="res://assets/sprites/botoes/botao_9.png" id="15_2nhjd"]
-[ext_resource type="Texture2D" uid="uid://gvdtbhl3n8mc" path="res://assets/sprites/botoes/botao_4.png" id="15_vah7h"]
-[ext_resource type="Texture2D" uid="uid://df0ov5as74vnp" path="res://assets/sprites/botoes/botao_10.png" id="16_6u6yl"]
-[ext_resource type="Texture2D" uid="uid://cdclidew578q0" path="res://assets/sprites/botoes/botao_7.png" id="16_pthk8"]
-[ext_resource type="Texture2D" uid="uid://dtj4ttoi8kfmu" path="res://assets/sprites/botoes/botao_5.png" id="17_3cnq7"]
-[ext_resource type="Texture2D" uid="uid://df822nxhohold" path="res://assets/sprites/botoes/botao_12.png" id="17_le8a8"]
-[ext_resource type="Texture2D" uid="uid://cap534i6rt4rv" path="res://assets/sprites/botoes/botao_11.png" id="18_fiujh"]
-[ext_resource type="Texture2D" uid="uid://bg72d4rxq0wlp" path="res://assets/sprites/botoes/botao_13.png" id="19_46n7y"]
-[ext_resource type="Texture2D" uid="uid://caxcv7ihwi0r1" path="res://assets/sprites/botoes/botao_14.png" id="20_5lgk3"]
-[ext_resource type="Texture2D" uid="uid://coburtno7wv6s" path="res://assets/sprites/botoes/botao_16.png" id="20_nvf46"]
-[ext_resource type="Texture2D" uid="uid://dla43oj6v5g2f" path="res://assets/sprites/botoes/botao_15.png" id="21_wre0d"]
-[ext_resource type="Texture2D" uid="uid://cq26qu85y6t0k" path="res://assets/sprites/botoes/botao_17.png" id="22_ol6r0"]
-[ext_resource type="Texture2D" uid="uid://dceudlbrirtrc" path="res://assets/sprites/botoes/botao_18.png" id="23_5tika"]
-[ext_resource type="Texture2D" uid="uid://vtqbtg2ve3yn" path="res://assets/sprites/botoes/botao_20.png" id="24_lbn2j"]
-[ext_resource type="Texture2D" uid="uid://bijhv2fst23yc" path="res://assets/sprites/botoes/botao_19.png" id="25_g1ido"]
+[ext_resource type="Script" uid="uid://cka34fajygihq" path="res://scripts/menu.gd" id="1_nho4d"]
+[ext_resource type="Texture2D" uid="uid://bki6l8ckv75r0" path="res://assets/sprites/titulo/o.png" id="2_bnjfe"]
+[ext_resource type="Texture2D" uid="uid://dslec4wiao408" path="res://assets/sprites/titulo/n.png" id="3_catpr"]
+[ext_resource type="Texture2D" uid="uid://bdlew7cny2sl0" path="res://assets/sprites/titulo/t.png" id="4_35ox8"]
+[ext_resource type="Texture2D" uid="uid://chtdmsf2mdv4r" path="res://assets/sprites/titulo/q.png" id="5_c3jy6"]
+[ext_resource type="Texture2D" uid="uid://cg76qvjkjv37e" path="res://assets/sprites/titulo/s.png" id="6_676n4"]
+[ext_resource type="Texture2D" uid="uid://csrtyqueebr6h" path="res://assets/sprites/titulo/u.png" id="7_yfl0a"]
+[ext_resource type="Texture2D" uid="uid://cqqyj8fxop7kn" path="res://assets/sprites/ui/separador.png" id="8_feblo"]
+[ext_resource type="FontFile" uid="uid://byu824l5e11es" path="res://assets/fontes/VT323-Regular.ttf" id="9_q4rgk"]
+[ext_resource type="Texture2D" uid="uid://iihe5r4davqr" path="res://assets/sprites/botoes/botao_2.png" id="10_qbsmg"]
+[ext_resource type="Texture2D" uid="uid://72l72rlvvysj" path="res://assets/sprites/botoes/botao_3.png" id="11_pcdid"]
+[ext_resource type="Texture2D" uid="uid://b7eaybwkda1aq" path="res://assets/sprites/botoes/botao_8.png" id="12_io86p"]
+[ext_resource type="Texture2D" uid="uid://dfl0gnsdq6ai5" path="res://assets/sprites/botoes/botao_6.png" id="13_gaafs"]
+[ext_resource type="Texture2D" uid="uid://y77o2rpj6qq" path="res://assets/sprites/botoes/botao_1.png" id="14_5aar0"]
+[ext_resource type="Texture2D" uid="uid://0o0q6w74mjgp" path="res://assets/sprites/botoes/botao_9.png" id="15_2nhjd"]
+[ext_resource type="Texture2D" uid="uid://dnm3avdvcelsq" path="res://assets/sprites/botoes/botao_4.png" id="15_vah7h"]
+[ext_resource type="Texture2D" uid="uid://j4e51ncxhtf5" path="res://assets/sprites/botoes/botao_10.png" id="16_6u6yl"]
+[ext_resource type="Texture2D" uid="uid://dq8kuw4abcggc" path="res://assets/sprites/botoes/botao_7.png" id="16_pthk8"]
+[ext_resource type="Texture2D" uid="uid://cg0njx7mnsbrb" path="res://assets/sprites/botoes/botao_5.png" id="17_3cnq7"]
+[ext_resource type="Texture2D" uid="uid://brj21ahlph2e" path="res://assets/sprites/botoes/botao_12.png" id="17_le8a8"]
+[ext_resource type="Texture2D" uid="uid://b3suebki5liaf" path="res://assets/sprites/botoes/botao_11.png" id="18_fiujh"]
+[ext_resource type="Texture2D" uid="uid://c2xr0v2smy0qu" path="res://assets/sprites/botoes/botao_13.png" id="19_46n7y"]
+[ext_resource type="Texture2D" uid="uid://bcluakrrdqivx" path="res://assets/sprites/botoes/botao_14.png" id="20_5lgk3"]
+[ext_resource type="Texture2D" uid="uid://be7pnwdcu7tcr" path="res://assets/sprites/botoes/botao_16.png" id="20_nvf46"]
+[ext_resource type="Texture2D" uid="uid://dihrdh3p6kxpd" path="res://assets/sprites/botoes/botao_15.png" id="21_wre0d"]
+[ext_resource type="Texture2D" uid="uid://b70qx3iq6640a" path="res://assets/sprites/botoes/botao_17.png" id="22_ol6r0"]
+[ext_resource type="Texture2D" uid="uid://cxp82cgwynw71" path="res://assets/sprites/botoes/botao_18.png" id="23_5tika"]
+[ext_resource type="Texture2D" uid="uid://n7auqrs6p70b" path="res://assets/sprites/botoes/botao_20.png" id="24_lbn2j"]
+[ext_resource type="Texture2D" uid="uid://dfj230f0nd8px" path="res://assets/sprites/botoes/botao_19.png" id="25_g1ido"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rgbte"]
 font = ExtResource("9_q4rgk")
 font_size = 36
 
-[node name="menu" type="Node2D"]
+[node name="menu" type="Node2D" unique_id=1089344625]
 script = ExtResource("1_nho4d")
 
-[node name="titulo" type="Node2D" parent="."]
+[node name="titulo" type="Node2D" parent="." unique_id=1233160592]
 modulate = Color(0.486275, 0.486275, 0.486275, 1)
 position = Vector2(108, 0)
 
-[node name="o" type="Sprite2D" parent="titulo"]
+[node name="o" type="Sprite2D" parent="titulo" unique_id=2000273462]
 self_modulate = Color(1, 0.486275, 1, 1)
 texture_filter = 1
 scale = Vector2(6, 6)
 texture = ExtResource("2_bnjfe")
 centered = false
 
-[node name="n" type="Sprite2D" parent="titulo"]
+[node name="n" type="Sprite2D" parent="titulo" unique_id=1304793204]
 self_modulate = Color(1, 1, 0.486275, 1)
 texture_filter = 1
 position = Vector2(144, 0)
@@ -56,7 +56,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("3_catpr")
 centered = false
 
-[node name="t" type="Sprite2D" parent="titulo"]
+[node name="t" type="Sprite2D" parent="titulo" unique_id=1574067504]
 self_modulate = Color(0.486275, 1, 1, 1)
 texture_filter = 1
 position = Vector2(288, 0)
@@ -64,7 +64,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("4_35ox8")
 centered = false
 
-[node name="q" type="Sprite2D" parent="titulo"]
+[node name="q" type="Sprite2D" parent="titulo" unique_id=684210188]
 self_modulate = Color(0.486275, 1, 0.486275, 1)
 texture_filter = 1
 position = Vector2(0, 144)
@@ -72,7 +72,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("5_c3jy6")
 centered = false
 
-[node name="s" type="Sprite2D" parent="titulo"]
+[node name="s" type="Sprite2D" parent="titulo" unique_id=394261334]
 self_modulate = Color(0.486275, 0.486275, 1, 1)
 texture_filter = 1
 position = Vector2(144, 144)
@@ -80,7 +80,7 @@ scale = Vector2(6, 6)
 texture = ExtResource("6_676n4")
 centered = false
 
-[node name="u" type="Sprite2D" parent="titulo"]
+[node name="u" type="Sprite2D" parent="titulo" unique_id=1769950763]
 self_modulate = Color(1, 0.486275, 0.486275, 1)
 texture_filter = 1
 position = Vector2(288, 144)
@@ -88,59 +88,59 @@ scale = Vector2(6, 6)
 texture = ExtResource("7_yfl0a")
 centered = false
 
-[node name="Node2D" type="Node2D" parent="titulo"]
+[node name="Node2D" type="Node2D" parent="titulo" unique_id=506071267]
 
-[node name="sep1" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep1" type="Sprite2D" parent="titulo/Node2D" unique_id=894075845]
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="sep2" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep2" type="Sprite2D" parent="titulo/Node2D" unique_id=1027040373]
 position = Vector2(0, 144)
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="sep3" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep3" type="Sprite2D" parent="titulo/Node2D" unique_id=1475536723]
 position = Vector2(0, 288)
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="sep8" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep8" type="Sprite2D" parent="titulo/Node2D" unique_id=1455949645]
 position = Vector2(0, 432)
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="sep4" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep4" type="Sprite2D" parent="titulo/Node2D" unique_id=655466456]
 rotation = 1.5708
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="sep5" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep5" type="Sprite2D" parent="titulo/Node2D" unique_id=2018736234]
 position = Vector2(144, 0)
 rotation = 1.5708
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="sep6" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep6" type="Sprite2D" parent="titulo/Node2D" unique_id=1900231528]
 position = Vector2(288, 0)
 rotation = 1.5708
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="sep7" type="Sprite2D" parent="titulo/Node2D"]
+[node name="sep7" type="Sprite2D" parent="titulo/Node2D" unique_id=2090831414]
 position = Vector2(432, 0)
 rotation = 1.5708
 scale = Vector2(1.333, 2)
 texture = ExtResource("8_feblo")
 centered = false
 
-[node name="Label" type="Label" parent="titulo"]
+[node name="Label" type="Label" parent="titulo" unique_id=1170795027]
 editor_description = "descricao do jogo"
 self_modulate = Color(0.486275, 0.486275, 0.486275, 1)
 custom_minimum_size = Vector2(432, 0)
@@ -155,10 +155,10 @@ autowrap_mode = 3
 text_direction = 1
 language = "pt_BR"
 
-[node name="botoes" type="Node2D" parent="."]
+[node name="botoes" type="Node2D" parent="." unique_id=696402721]
 position = Vector2(324, 528)
 
-[node name="novo" type="TextureButton" parent="botoes"]
+[node name="novo" type="TextureButton" parent="botoes" unique_id=1379428570]
 self_modulate = Color(1, 0, 0.282353, 1)
 texture_filter = 1
 anchors_preset = 5
@@ -183,12 +183,12 @@ texture_hover = ExtResource("12_io86p")
 texture_disabled = ExtResource("13_gaafs")
 texture_focused = ExtResource("12_io86p")
 
-[node name="dificuldade" type="Node2D" parent="botoes/novo"]
+[node name="dificuldade" type="Node2D" parent="botoes/novo" unique_id=1275612246]
 visible = false
 z_index = 10
 position = Vector2(36, 0)
 
-[node name="facil" type="TextureButton" parent="botoes/novo/dificuldade"]
+[node name="facil" type="TextureButton" parent="botoes/novo/dificuldade" unique_id=1118688779]
 self_modulate = Color(0, 0.282353, 1, 1)
 texture_filter = 1
 anchors_preset = 5
@@ -212,7 +212,7 @@ texture_hover = ExtResource("17_le8a8")
 texture_disabled = ExtResource("18_fiujh")
 texture_focused = ExtResource("17_le8a8")
 
-[node name="medio" type="TextureButton" parent="botoes/novo/dificuldade"]
+[node name="medio" type="TextureButton" parent="botoes/novo/dificuldade" unique_id=668235788]
 self_modulate = Color(0.282353, 0.282353, 1, 1)
 texture_filter = 1
 anchors_preset = 5
@@ -236,7 +236,7 @@ texture_hover = ExtResource("20_nvf46")
 texture_disabled = ExtResource("21_wre0d")
 texture_focused = ExtResource("20_nvf46")
 
-[node name="dificil" type="TextureButton" parent="botoes/novo/dificuldade"]
+[node name="dificil" type="TextureButton" parent="botoes/novo/dificuldade" unique_id=2050928567]
 self_modulate = Color(0.282353, 0, 1, 1)
 texture_filter = 1
 anchors_preset = 5
@@ -260,7 +260,7 @@ texture_hover = ExtResource("24_lbn2j")
 texture_disabled = ExtResource("25_g1ido")
 texture_focused = ExtResource("24_lbn2j")
 
-[node name="sair" type="TextureButton" parent="botoes"]
+[node name="sair" type="TextureButton" parent="botoes" unique_id=732784933]
 self_modulate = Color(1, 0, 0.282353, 1)
 texture_filter = 1
 anchors_preset = 5

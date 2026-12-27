@@ -5,7 +5,6 @@ var arvore: SceneTree
 var raiz: Node
 var falhas: Array[String] = []
 var checagens: int = 0
-
 var menu: Node:
 	get: return raiz.get_node("menu")
 var jogo: Node:

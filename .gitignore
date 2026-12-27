@@ -3,7 +3,5 @@
 /android/
 
 *.tmp
-*.import
-*.uid
 
 .vscode/
