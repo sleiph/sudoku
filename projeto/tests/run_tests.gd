@@ -94,6 +94,9 @@ func roda_teste(script: GDScript, nome: String) -> void:
 	if caso.checagens == 0:
 		problemas.push_back("o teste não checou nada")
 
+	# Um teste pode terminar dentro de um sinal da própria cena, e liberá-la
+	# ali derruba o motor. No quadro seguinte o sinal já acabou.
+	await process_frame
 	caso.raiz.free()
 
 	if problemas.is_empty():

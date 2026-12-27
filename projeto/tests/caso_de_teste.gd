@@ -9,6 +9,8 @@ var menu: Node:
 	get: return raiz.get_node("menu")
 var jogo: Node:
 	get: return raiz.get_node("jogo")
+var fim: Node:
+	get: return jogo.get_node("fim")
 
 
 func checa(condicao: bool, mensagem: String) -> void:
@@ -81,6 +83,31 @@ func tecla(codigo: Key, ctrl: bool = false) -> void:
 
 func digita(numero: int, ctrl: bool = false) -> void:
 	tecla((KEY_0 + numero) as Key, ctrl)
+
+
+# Preenche todas as células que faltam, vencendo a partida.
+func vence() -> void:
+	for p in vazias():
+		seleciona(p[0], p[1])
+		digita(celula(p[0], p[1]).n)
+
+
+# Erra três vezes na primeira célula vazia, perdendo a partida.
+func perde() -> void:
+	var p: Array = vazias()[0]
+	seleciona(p[0], p[1])
+	for erro in 3:
+		digita(numero_errado(p[0], p[1]))
+
+
+# Espera a animação da tela de fim e aperta Enter.
+func volta_ao_menu() -> void:
+	checa(fim.visible, "a tela de fim não apareceu")
+	if not fim.visible:
+		return
+	if not fim.aceita_enter:
+		await fim.animacao_terminada
+	tecla(KEY_ENTER)
 
 
 func numero_errado(i: int, j: int) -> int:

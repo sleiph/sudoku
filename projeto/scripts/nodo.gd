@@ -74,9 +74,18 @@ func carregar_nodo(numero: int, v: bool, vizinhos: Array[NodePath], sequencia: A
 		$variavel.self_modulate = cor
 		$inicial.self_modulate = cor.darkened(0.2)
 	$estado.disabled = !editavel
+	$estado.focus_mode = Control.FOCUS_ALL
+	$estado.mouse_filter = Control.MOUSE_FILTER_STOP
 	destaca(0)
 	preenche_vizinhos(vizinhos)
 	preenche_sequencia(sequencia)
+
+# Tira a célula do controle do jogador sem mudar a aparência dela.
+func trava() -> void:
+	editavel = false
+	$estado.release_focus()
+	$estado.focus_mode = Control.FOCUS_NONE
+	$estado.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func preenche_valor(valor: int) -> void:
 	if valor > 0:

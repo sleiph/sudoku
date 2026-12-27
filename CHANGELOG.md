@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- Telas de vitória e derrota sobre o jogo terminado, com a dificuldade, o tempo, as vidas que sobraram (na vitória) e o aviso piscante "Enter para jogar novamente", que leva à tela inicial (#5).
+
 ### Corrigido
 - O destaque do mesmo número agora aparece também nas células fixas, e não sobra de uma partida para a outra.
 - A célula clicada com o mouse volta a ficar em azul (antes a seleção só aparecia pelo teclado).
