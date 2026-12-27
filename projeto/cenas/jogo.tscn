@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://chbohhonb2bwe" path="res://assets/sprites/numeros/8.png" id="11_vcet8"]
 [ext_resource type="Texture2D" uid="uid://csaicqh8skobg" path="res://assets/sprites/numeros/9.png" id="12_s33dc"]
 [ext_resource type="Script" uid="uid://bxgnbbrrupo17" path="res://scripts/tempo.gd" id="13_tempo"]
+[ext_resource type="PackedScene" uid="uid://djjscxfuws8b1" path="res://cenas/fim.tscn" id="14_fim"]
 
 [node name="jogo" type="Node2D" unique_id=724118437]
 visible = false
@@ -533,3 +534,8 @@ offset_right = 651.0
 offset_bottom = 651.0
 mouse_filter = 2
 color = Color(0.52, 0.35, 0.36, 1)
+
+[node name="fim" parent="." instance=ExtResource("14_fim")]
+visible = false
+z_index = 10
+position = Vector2(-24, -96)

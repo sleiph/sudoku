@@ -7,12 +7,18 @@ const CELULAS_VAZIAS: Dictionary = {
 	"dificil": 60,
 }
 
+const NOMES: Dictionary = {
+	"facil": "Fácil",
+	"medio": "Médio",
+	"dificil": "Difícil",
+}
+
 @onready var jogo_node: Node = get_node("../jogo")
 
 @onready var difc_node: Node = get_node("botoes/novo/dificuldade")
 
-func novo_jogo(dificuldade: int) -> void:
-	jogo_node.comeca_jogo(9, dificuldade)
+func novo_jogo(dificuldade: String) -> void:
+	jogo_node.comeca_jogo(9, CELULAS_VAZIAS[dificuldade], NOMES[dificuldade])
 	difc_node.visible = false
 	self.visible = false
 	jogo_node.visible = true
@@ -28,10 +34,10 @@ func _on_sair_pressed() -> void:
 	get_tree().quit()
 
 func _on_facil_pressed() -> void:
-	novo_jogo(CELULAS_VAZIAS.facil)
+	novo_jogo("facil")
 
 func _on_medio_pressed() -> void:
-	novo_jogo(CELULAS_VAZIAS.medio)
+	novo_jogo("medio")
 
 func _on_dificil_pressed() -> void:
-	novo_jogo(CELULAS_VAZIAS.dificil)
+	novo_jogo("dificil")

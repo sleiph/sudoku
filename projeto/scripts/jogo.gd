@@ -9,6 +9,10 @@ extends Node
 
 @onready var menu_node: Node = get_node("../menu")
 
+@onready var fim: Node = get_node("fim")
+
+@onready var cor_tempo: Color = tempo.modulate
+
 var grade: Array[Array] = []
 var linhas: Array[Array]
 var visibilidade: Array[Array]
@@ -17,9 +21,12 @@ var nodos: Array[Node]
 var n: int = 0
 var srn: int = 0
 var n_selec: int = 0
+var dificuldade: String = ""
+var animacao_tempo: Tween = null
 
 func _ready() -> void:
 	monta_grade()
+	fim.continuar.connect(volta_ao_menu)
 
 # Agrupa as células em grade[linha][coluna], sem depender dos nomes dos nós.
 func monta_grade() -> void:
@@ -27,7 +34,9 @@ func monta_grade() -> void:
 		if linha.get_child_count() > 0 and linha.get_child(0).has_method("carregar_nodo"):
 			grade.push_back(linha.get_children())
 
-func comeca_jogo(tamanho: int, faltantes: int) -> void:
+func comeca_jogo(tamanho: int, faltantes: int, nome_dificuldade: String) -> void:
+	dificuldade = nome_dificuldade
+	esconde_fim()
 	inicia_arrays()
 	vidas.carrega_vidas()
 	completos.reinicia()
@@ -167,11 +176,33 @@ func get_sequencia(i: int, j: int) -> Array[NodePath]:
 	return [ant.get_estado(), prx.get_estado()]
 
 func game_over() -> void:
-	tempo.para()
-	menu_node.esconde_jogo()
+	termina_jogo(false)
 
 func vitoria() -> void:
+	termina_jogo(true)
+
+# Trava o tabuleiro e cobre o jogo com a tela de fim, deixando o tempo por cima.
+# Quem venceu também continua vendo as vidas que sobraram.
+func termina_jogo(venceu: bool) -> void:
 	tempo.para()
+	for nodo in nodos:
+		nodo.trava()
+	tempo.z_index = fim.z_index + 1
+	if venceu:
+		vidas.z_index = fim.z_index + 1
+	animacao_tempo = create_tween()
+	animacao_tempo.tween_property(tempo, "modulate", Color.WHITE, fim.DURACAO)
+	fim.mostra(venceu, dificuldade)
+
+func esconde_fim() -> void:
+	if animacao_tempo:
+		animacao_tempo.kill()
+	tempo.modulate = cor_tempo
+	tempo.z_index = 0
+	vidas.z_index = 0
+	fim.esconde()
+
+func volta_ao_menu() -> void:
 	menu_node.esconde_jogo()
 
 func carrega_vidas() -> void:
