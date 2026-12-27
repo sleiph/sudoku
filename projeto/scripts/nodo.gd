@@ -10,6 +10,7 @@ var visivel: bool = false
 
 const TEX_NORMAL: Texture2D = preload("res://assets/sprites/nodo/fundo_nodo_b.png")
 const TEX_PRESS: Texture2D = preload("res://assets/sprites/nodo/fundo_nodo_a.png")
+const TEX_FIXA: Texture2D = preload("res://assets/sprites/nodo/fundo_nodo_d.png")
 
 const TECLAS_NUMEROS: Dictionary = {
 	KEY_1: 1, KEY_2: 2, KEY_3: 3, KEY_4: 4, KEY_5: 5,
@@ -73,6 +74,7 @@ func carregar_nodo(numero: int, v: bool, vizinhos: Array[NodePath], sequencia: A
 		$variavel.self_modulate = cor
 		$inicial.self_modulate = cor.darkened(0.2)
 	$estado.disabled = !editavel
+	destaca(0)
 	preenche_vizinhos(vizinhos)
 	preenche_sequencia(sequencia)
 
@@ -100,7 +102,7 @@ func checa_input(input: int) -> bool:
 	return input == n
 
 func destaca(s: int) -> void:
-	if s == n and visivel:
-		$estado.set_texture_normal(TEX_PRESS)
-	else:
-		$estado.set_texture_normal(TEX_NORMAL)
+	var destacada: bool = s == n and visivel
+	$estado.set_texture_normal(TEX_PRESS if destacada else TEX_NORMAL)
+	# As células fixas são botões desativados, que desenham outra textura.
+	$estado.set_texture_disabled(TEX_PRESS if destacada else TEX_FIXA)

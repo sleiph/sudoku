@@ -134,3 +134,54 @@ func test_setas_dao_a_volta_no_tabuleiro() -> void:
 	checa_igual(esquerda.focus_neighbor_top, celula(8, 0).get_estado(), "vizinho de cima")
 	checa_igual(esquerda.focus_neighbor_right, celula(0, 1).get_estado(), "vizinho da direita")
 	checa_igual(esquerda.focus_neighbor_bottom, celula(1, 0).get_estado(), "vizinho de baixo")
+
+
+func test_mesmo_numero_e_destacado_em_celulas_fixas_e_preenchidas() -> void:
+	comeca()
+	var p: Array = vazias()[0]
+	var numero: int = celula(p[0], p[1]).n
+	seleciona(p[0], p[1])
+	digita(numero)
+
+	# Seleciona outra célula com o mesmo número e confere o tabuleiro todo.
+	var iguais: Array = []
+	for i in 9:
+		for j in 9:
+			if celula(i, j).visivel and celula(i, j).n == numero:
+				iguais.push_back([i, j])
+	var fixa: Array = iguais.filter(func(q): return q != p)[0]
+	seleciona(fixa[0], fixa[1])
+
+	for i in 9:
+		for j in 9:
+			if not celula(i, j).visivel:
+				continue
+			var destacada: bool = fundo(i, j) == "fundo_nodo_a.png"
+			checa_igual(destacada, celula(i, j).n == numero, "destaque em [%d, %d]" % [i, j])
+
+
+func test_nova_partida_comeca_sem_destaque() -> void:
+	comeca()
+	for i in 9:
+		if celula(0, i).visivel:
+			seleciona(0, i)
+			break
+	comeca()
+	for i in 9:
+		for j in 9:
+			checa(fundo(i, j) != "fundo_nodo_a.png", "sobrou destaque em [%d, %d]" % [i, j])
+
+
+func test_clique_do_mouse_mostra_a_selecao() -> void:
+	comeca()
+	var vazia: Array = vazias()[0]
+	var fixa: Array = []
+	for i in 9:
+		if celula(0, i).visivel:
+			fixa = [0, i]
+			break
+	for p in [vazia, fixa]:
+		clica(p[0], p[1])
+		var botao: Control = celula(p[0], p[1]).get_node("estado")
+		checa(botao.has_focus(), "o clique não selecionou [%d, %d]" % p)
+		checa(botao.has_focus(true), "a seleção de [%d, %d] ficou invisível" % p)

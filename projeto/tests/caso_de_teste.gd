@@ -49,6 +49,26 @@ func seleciona(i: int, j: int) -> void:
 	celula(i, j).get_node("estado").grab_focus()
 
 
+# Clica com o mouse no meio da célula, como o jogador.
+func clica(i: int, j: int) -> void:
+	# Sem tela a janela nasce pequena demais e o clique cairia fora dela.
+	arvore.root.size = Vector2i(696, 792)
+	var botao: Control = celula(i, j).get_node("estado")
+	for apertado in [true, false]:
+		var evento: InputEventMouseButton = InputEventMouseButton.new()
+		evento.button_index = MOUSE_BUTTON_LEFT
+		evento.pressed = apertado
+		evento.position = botao.get_global_transform_with_canvas() * (botao.size / 2)
+		arvore.root.push_input(evento, true)
+
+
+# Nome da imagem de fundo que o botão da célula desenha quando não está em uso.
+func fundo(i: int, j: int) -> String:
+	var botao: TextureButton = celula(i, j).get_node("estado")
+	var textura: Texture2D = botao.texture_disabled if botao.disabled else botao.texture_normal
+	return textura.resource_path.get_file()
+
+
 # Aperta e solta uma tecla, passando pelo mesmo caminho de input do jogo.
 func tecla(codigo: Key, ctrl: bool = false) -> void:
 	for apertada in [true, false]:

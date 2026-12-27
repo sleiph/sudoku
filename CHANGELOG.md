@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Corrigido
+- O destaque do mesmo número agora aparece também nas células fixas, e não sobra de uma partida para a outra.
+- A célula clicada com o mouse volta a ficar em azul (antes a seleção só aparecia pelo teclado).
+
 ## [v0.13] - 2026-12-27
 
 ### Adicionado

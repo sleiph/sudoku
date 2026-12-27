@@ -21,6 +21,10 @@ window/size/viewport_width=696
 window/size/viewport_height=792
 window/handheld/orientation=1
 
+[gui]
+
+common/show_focus_state_on_pointer_event=2
+
 [importer_defaults]
 
 texture={
