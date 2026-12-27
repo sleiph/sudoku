@@ -30,6 +30,7 @@ func monta_grade() -> void:
 func comeca_jogo(tamanho: int, faltantes: int) -> void:
 	inicia_arrays()
 	vidas.carrega_vidas()
+	completos.reinicia()
 	inicia_tabuleiro(tamanho, faltantes)
 	popula_nodos()
 	checa_completos()

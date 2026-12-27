@@ -86,6 +86,27 @@ func test_preencher_tudo_vence_a_partida() -> void:
 		checa(numero_completo(numero), "número %d não foi marcado como completo" % numero)
 
 
+func test_segunda_partida_comeca_do_zero() -> void:
+	comeca()
+	for p in vazias():
+		seleciona(p[0], p[1])
+		digita(celula(p[0], p[1]).n)
+
+	comeca()
+	for numero in range(1, 10):
+		# Um número só começa completo se as 9 células dele já vierem preenchidas.
+		var dadas: int = 0
+		for i in 9:
+			for j in 9:
+				if celula(i, j).visivel and celula(i, j).n == numero:
+					dadas += 1
+		checa_igual(numero_completo(numero), dadas == 9, "número %d marcado como completo" % numero)
+	for p in vazias():
+		seleciona(p[0], p[1])
+		digita(celula(p[0], p[1]).n)
+	checa(menu.visible, "a segunda partida não pôde ser vencida")
+
+
 func test_rascunho_nao_conta_como_jogada() -> void:
 	comeca()
 	var p: Array = vazias()[0]
