@@ -1,5 +1,11 @@
 extends Node
 
+# Quantas células começam vazias em cada dificuldade (de 0 a 81).
+const CELULAS_VAZIAS: Dictionary = {
+	"facil": 32,
+	"medio": 48,
+	"dificil": 60,
+}
 
 @onready var jogo_node: Node = get_node("../jogo")
 
@@ -22,10 +28,10 @@ func _on_sair_pressed() -> void:
 	get_tree().quit()
 
 func _on_facil_pressed() -> void:
-	novo_jogo(26)
+	novo_jogo(CELULAS_VAZIAS.facil)
 
 func _on_medio_pressed() -> void:
-	novo_jogo(40)
+	novo_jogo(CELULAS_VAZIAS.medio)
 
 func _on_dificil_pressed() -> void:
-	novo_jogo(52)
+	novo_jogo(CELULAS_VAZIAS.dificil)

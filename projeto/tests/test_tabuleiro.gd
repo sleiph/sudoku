@@ -26,10 +26,9 @@ func test_solucao_gerada_e_um_sudoku_valido() -> void:
 
 
 func test_cada_dificuldade_esconde_a_quantidade_certa() -> void:
-	var esperado: Dictionary = {"facil": 26, "medio": 40, "dificil": 52}
-	for dificuldade in esperado:
+	for dificuldade in menu.CELULAS_VAZIAS:
 		comeca(dificuldade)
-		checa_igual(vazias().size(), esperado[dificuldade], "células vazias no " + dificuldade)
+		checa_igual(vazias().size(), menu.CELULAS_VAZIAS[dificuldade], "células vazias no " + dificuldade)
 
 
 func test_celulas_mostram_o_numero_da_solucao() -> void:
