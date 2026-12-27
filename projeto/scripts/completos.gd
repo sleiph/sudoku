@@ -16,6 +16,13 @@ extends Node
 var terminados = 0
 
 
+# Zera a contagem e esconde os números completos da partida anterior
+func reinicia() -> void:
+	completos.fill(0)
+	terminados = 0
+	for numero in numeros:
+		numero.visible = false
+
 func add_certo(n: int) -> void:
 	completos[n] = completos[n]+1
 

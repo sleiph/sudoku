@@ -1,37 +1,36 @@
-[gd_scene load_steps=19 format=3 uid="uid://si2p10020ukd"]
+[gd_scene format=3 uid="uid://si2p10020ukd"]
 
-[ext_resource type="Script" path="res://scripts/jogo.gd" id="1_5u4bj"]
-[ext_resource type="Texture2D" uid="uid://b7jnuyiibfxh" path="res://assets/sprites/ui/vida.png" id="2_om2ta"]
-[ext_resource type="Script" path="res://scripts/vidas.gd" id="2_pmpav"]
-[ext_resource type="Script" path="res://scripts/sprite_nodo.gd" id="3_i568i"]
-[ext_resource type="Texture2D" uid="uid://dmvi8xxty1sc1" path="res://assets/sprites/numeros/1.png" id="4_q27pn"]
+[ext_resource type="Script" uid="uid://dswxr5voclngj" path="res://scripts/jogo.gd" id="1_5u4bj"]
+[ext_resource type="Texture2D" uid="uid://wil8j02wdjmj" path="res://assets/sprites/ui/vida.png" id="2_om2ta"]
+[ext_resource type="Script" uid="uid://e7ew80o68iqs" path="res://scripts/vidas.gd" id="2_pmpav"]
+[ext_resource type="Script" uid="uid://pamq3r7qaqqm" path="res://scripts/sprite_nodo.gd" id="3_i568i"]
+[ext_resource type="Texture2D" uid="uid://gbafhxyj5lmt" path="res://assets/sprites/numeros/1.png" id="4_q27pn"]
 [ext_resource type="PackedScene" uid="uid://db8lc7ksnviwf" path="res://cenas/nodo.tscn" id="4_s1qw0"]
-[ext_resource type="Texture2D" uid="uid://c7q5ijrs3uwg4" path="res://assets/sprites/numeros/2.png" id="5_2evrk"]
-[ext_resource type="Texture2D" uid="uid://cqe7je74ryiun" path="res://assets/sprites/ui/separador.png" id="5_fbus5"]
-[ext_resource type="Script" path="res://scripts/completos.gd" id="5_lu3s2"]
-[ext_resource type="Texture2D" uid="uid://41rtxnnbovug" path="res://assets/sprites/ui/frame_qse_full.png" id="6_ovmuq"]
-[ext_resource type="Texture2D" uid="uid://c4yhd23lagms8" path="res://assets/sprites/numeros/3.png" id="6_xirt4"]
-[ext_resource type="Texture2D" uid="uid://3ocfr1gu6i6l" path="res://assets/sprites/numeros/4.png" id="7_a1bce"]
-[ext_resource type="Texture2D" uid="uid://eke1y43nm7kg" path="res://assets/sprites/numeros/5.png" id="8_18twl"]
-[ext_resource type="Texture2D" uid="uid://bpus5ouw3d218" path="res://assets/sprites/numeros/6.png" id="9_mu4lw"]
-[ext_resource type="Texture2D" uid="uid://cxoy6hcm42yxi" path="res://assets/sprites/numeros/7.png" id="10_rlyc7"]
-[ext_resource type="Texture2D" uid="uid://oqkno1aly52t" path="res://assets/sprites/numeros/8.png" id="11_vcet8"]
-[ext_resource type="Texture2D" uid="uid://bhx6q37t8d7ka" path="res://assets/sprites/numeros/9.png" id="12_s33dc"]
+[ext_resource type="Texture2D" uid="uid://dy45rwjqcqw2t" path="res://assets/sprites/numeros/2.png" id="5_2evrk"]
+[ext_resource type="Texture2D" uid="uid://cqqyj8fxop7kn" path="res://assets/sprites/ui/separador.png" id="5_fbus5"]
+[ext_resource type="Script" uid="uid://bbdk0ld8qge3p" path="res://scripts/completos.gd" id="5_lu3s2"]
+[ext_resource type="Texture2D" uid="uid://bg034lrmnwfx5" path="res://assets/sprites/ui/frame_qse_full.png" id="6_ovmuq"]
+[ext_resource type="Texture2D" uid="uid://dvvtenk4igboq" path="res://assets/sprites/numeros/3.png" id="6_xirt4"]
+[ext_resource type="Texture2D" uid="uid://dyvbeffyti3ge" path="res://assets/sprites/numeros/4.png" id="7_a1bce"]
+[ext_resource type="Texture2D" uid="uid://c5iwflywwlsl6" path="res://assets/sprites/numeros/5.png" id="8_18twl"]
+[ext_resource type="Texture2D" uid="uid://bg3v3janvxgx4" path="res://assets/sprites/numeros/6.png" id="9_mu4lw"]
+[ext_resource type="Texture2D" uid="uid://dv880qalndieg" path="res://assets/sprites/numeros/7.png" id="10_rlyc7"]
+[ext_resource type="Texture2D" uid="uid://chbohhonb2bwe" path="res://assets/sprites/numeros/8.png" id="11_vcet8"]
+[ext_resource type="Texture2D" uid="uid://csaicqh8skobg" path="res://assets/sprites/numeros/9.png" id="12_s33dc"]
+[ext_resource type="Script" uid="uid://bxgnbbrrupo17" path="res://scripts/tempo.gd" id="13_tempo"]
 
-[ext_resource type="Script" path="res://scripts/tempo.gd" id="13_tempo"]
-
-[node name="jogo" type="Node2D"]
+[node name="jogo" type="Node2D" unique_id=724118437]
 visible = false
 script = ExtResource("1_5u4bj")
 
-[node name="interface" type="Node2D" parent="."]
+[node name="interface" type="Node2D" parent="." unique_id=676699394]
 position = Vector2(0, -56)
 
-[node name="vidas" type="Node2D" parent="interface"]
+[node name="vidas" type="Node2D" parent="interface" unique_id=1785975471]
 position = Vector2(480, 0)
 script = ExtResource("2_pmpav")
 
-[node name="3" type="Sprite2D" parent="interface/vidas"]
+[node name="3" type="Sprite2D" parent="interface/vidas" unique_id=735401721]
 texture_filter = 1
 position = Vector2(120, 0)
 scale = Vector2(2, 2)
@@ -39,7 +38,7 @@ texture = ExtResource("2_om2ta")
 centered = false
 script = ExtResource("3_i568i")
 
-[node name="2" type="Sprite2D" parent="interface/vidas"]
+[node name="2" type="Sprite2D" parent="interface/vidas" unique_id=472735296]
 texture_filter = 1
 position = Vector2(60, 0)
 scale = Vector2(2, 2)
@@ -47,251 +46,251 @@ texture = ExtResource("2_om2ta")
 centered = false
 script = ExtResource("3_i568i")
 
-[node name="1" type="Sprite2D" parent="interface/vidas"]
+[node name="1" type="Sprite2D" parent="interface/vidas" unique_id=2088597388]
 texture_filter = 1
 scale = Vector2(2, 2)
 texture = ExtResource("2_om2ta")
 centered = false
 script = ExtResource("3_i568i")
 
-[node name="tempo" type="Node2D" parent="interface"]
+[node name="tempo" type="Node2D" parent="interface" unique_id=1423132139]
 modulate = Color(0.188235, 0.0941176, 0.188235, 1)
 position = Vector2(300, 21)
 script = ExtResource("13_tempo")
 
-[node name="completos" type="Node2D" parent="interface"]
+[node name="completos" type="Node2D" parent="interface" unique_id=1192913833]
 modulate = Color(0.188235, 0.0941176, 0.188235, 1)
 position = Vector2(0, 21)
 script = ExtResource("5_lu3s2")
 
-[node name="1" type="Node2D" parent="interface/completos"]
+[node name="1" type="Node2D" parent="interface/completos" unique_id=1248103434]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/1"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/1" unique_id=1314328129]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/1"]
+[node name="num" type="Sprite2D" parent="interface/completos/1" unique_id=791765892]
 texture_filter = 1
 texture = ExtResource("4_q27pn")
 centered = false
 
-[node name="2" type="Node2D" parent="interface/completos"]
+[node name="2" type="Node2D" parent="interface/completos" unique_id=1184498387]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(24, 0)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/2"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/2" unique_id=1196824013]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/2"]
+[node name="num" type="Sprite2D" parent="interface/completos/2" unique_id=203703480]
 texture_filter = 1
 texture = ExtResource("5_2evrk")
 centered = false
 
-[node name="3" type="Node2D" parent="interface/completos"]
+[node name="3" type="Node2D" parent="interface/completos" unique_id=1501038308]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(48, 0)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/3"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/3" unique_id=908020240]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/3"]
+[node name="num" type="Sprite2D" parent="interface/completos/3" unique_id=1446385109]
 texture_filter = 1
 texture = ExtResource("6_xirt4")
 centered = false
 
-[node name="4" type="Node2D" parent="interface/completos"]
+[node name="4" type="Node2D" parent="interface/completos" unique_id=1748970427]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(72, 0)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/4"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/4" unique_id=917331372]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/4"]
+[node name="num" type="Sprite2D" parent="interface/completos/4" unique_id=1572369986]
 texture_filter = 1
 texture = ExtResource("7_a1bce")
 centered = false
 
-[node name="5" type="Node2D" parent="interface/completos"]
+[node name="5" type="Node2D" parent="interface/completos" unique_id=1229965749]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(96, 0)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/5"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/5" unique_id=1467054978]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/5"]
+[node name="num" type="Sprite2D" parent="interface/completos/5" unique_id=1195211786]
 texture_filter = 1
 texture = ExtResource("8_18twl")
 centered = false
 
-[node name="6" type="Node2D" parent="interface/completos"]
+[node name="6" type="Node2D" parent="interface/completos" unique_id=844072639]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(120, 0)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/6"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/6" unique_id=1401064224]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/6"]
+[node name="num" type="Sprite2D" parent="interface/completos/6" unique_id=828302729]
 texture_filter = 1
 texture = ExtResource("9_mu4lw")
 centered = false
 
-[node name="7" type="Node2D" parent="interface/completos"]
+[node name="7" type="Node2D" parent="interface/completos" unique_id=870186412]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(144, 0)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/7"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/7" unique_id=1361144705]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/7"]
+[node name="num" type="Sprite2D" parent="interface/completos/7" unique_id=1538217224]
 texture_filter = 1
 texture = ExtResource("10_rlyc7")
 centered = false
 
-[node name="8" type="Node2D" parent="interface/completos"]
+[node name="8" type="Node2D" parent="interface/completos" unique_id=291754301]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(168, 0)
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/8"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/8" unique_id=142325885]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/8"]
+[node name="num" type="Sprite2D" parent="interface/completos/8" unique_id=562229371]
 texture_filter = 1
 texture = ExtResource("11_vcet8")
 centered = false
 
-[node name="9" type="Node2D" parent="interface/completos"]
+[node name="9" type="Node2D" parent="interface/completos" unique_id=1772664632]
 visible = false
 self_modulate = Color(1, 1, 1, 0.490196)
 position = Vector2(192, 0)
 
-[node name="fim" type="Sprite2D" parent="interface/completos/9"]
+[node name="fim" type="Sprite2D" parent="interface/completos/9" unique_id=628564722]
 position = Vector2(25, 1)
 rotation = 1.5708
 scale = Vector2(0.068, 1)
 texture = ExtResource("5_fbus5")
 centered = false
 
-[node name="fundo" type="Sprite2D" parent="interface/completos/9"]
+[node name="fundo" type="Sprite2D" parent="interface/completos/9" unique_id=759693704]
 texture_filter = 1
 texture = ExtResource("6_ovmuq")
 centered = false
 
-[node name="num" type="Sprite2D" parent="interface/completos/9"]
+[node name="num" type="Sprite2D" parent="interface/completos/9" unique_id=1364852884]
 texture_filter = 1
 texture = ExtResource("12_s33dc")
 centered = false
 
-[node name="Linha1" type="Node2D" parent="."]
+[node name="Linha1" type="Node2D" parent="." unique_id=1364294965]
 
-[node name="Node2D11" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D11" parent="Linha1" unique_id=829116540 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D12" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D12" parent="Linha1" unique_id=174387066 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D13" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D13" parent="Linha1" unique_id=672694220 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D14" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D14" parent="Linha1" unique_id=109846942 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D15" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D15" parent="Linha1" unique_id=1293559182 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D16" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D16" parent="Linha1" unique_id=1147806540 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D17" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D17" parent="Linha1" unique_id=1448087993 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D18" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D18" parent="Linha1" unique_id=1224764310 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D19" parent="Linha1" instance=ExtResource("4_s1qw0")]
+[node name="Node2D19" parent="Linha1" unique_id=1095398843 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="Linha2" type="Node2D" parent="."]
+[node name="Linha2" type="Node2D" parent="." unique_id=2139328266]
 position = Vector2(0, 72)
 
-[node name="Node2D21" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D21" parent="Linha2" unique_id=60158432 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D22" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D22" parent="Linha2" unique_id=44556960 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D23" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D23" parent="Linha2" unique_id=1421095294 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D24" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D24" parent="Linha2" unique_id=1092952522 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D25" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D25" parent="Linha2" unique_id=862126153 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D26" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D26" parent="Linha2" unique_id=1495712544 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D27" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D27" parent="Linha2" unique_id=732363631 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D28" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D28" parent="Linha2" unique_id=548663915 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D29" parent="Linha2" instance=ExtResource("4_s1qw0")]
+[node name="Node2D29" parent="Linha2" unique_id=361367701 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="Linha3" type="Node2D" parent="."]
+[node name="Linha3" type="Node2D" parent="." unique_id=1835573664]
 position = Vector2(0, 144)
 
-[node name="Node2D31" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D31" parent="Linha3" unique_id=2056494283 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D32" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D32" parent="Linha3" unique_id=1873102505 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D33" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D33" parent="Linha3" unique_id=844545455 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D34" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D34" parent="Linha3" unique_id=1382314898 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D35" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D35" parent="Linha3" unique_id=1649917017 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D36" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D36" parent="Linha3" unique_id=1920504955 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D37" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D37" parent="Linha3" unique_id=1317978103 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D38" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D38" parent="Linha3" unique_id=2014596244 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D39" parent="Linha3" instance=ExtResource("4_s1qw0")]
+[node name="Node2D39" parent="Linha3" unique_id=1072709888 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="separador3" type="Sprite2D" parent="."]
+[node name="separador3" type="Sprite2D" parent="." unique_id=1360444341]
 modulate = Color(0.196078, 0.235294, 0.223529, 1)
 z_index = 1
 position = Vector2(3, 216)
@@ -299,7 +298,7 @@ scale = Vector2(2, 3)
 texture = ExtResource("5_fbus5")
 centered = false
 
-[node name="separador4" type="Sprite2D" parent="."]
+[node name="separador4" type="Sprite2D" parent="." unique_id=1852365207]
 modulate = Color(0.196078, 0.235294, 0.223529, 1)
 z_index = 1
 position = Vector2(219, 3)
@@ -308,94 +307,94 @@ scale = Vector2(2, 3)
 texture = ExtResource("5_fbus5")
 centered = false
 
-[node name="Linha4" type="Node2D" parent="."]
+[node name="Linha4" type="Node2D" parent="." unique_id=1121237408]
 position = Vector2(0, 216)
 
-[node name="Node2D41" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D41" parent="Linha4" unique_id=1198902768 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D42" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D42" parent="Linha4" unique_id=440091439 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D43" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D43" parent="Linha4" unique_id=32214259 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D44" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D44" parent="Linha4" unique_id=1236252276 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D45" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D45" parent="Linha4" unique_id=574719322 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D46" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D46" parent="Linha4" unique_id=458459600 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D47" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D47" parent="Linha4" unique_id=1059126063 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D48" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D48" parent="Linha4" unique_id=66160500 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D49" parent="Linha4" instance=ExtResource("4_s1qw0")]
+[node name="Node2D49" parent="Linha4" unique_id=704648677 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="Linha5" type="Node2D" parent="."]
+[node name="Linha5" type="Node2D" parent="." unique_id=229270358]
 position = Vector2(0, 288)
 
-[node name="Node2D51" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D51" parent="Linha5" unique_id=43918260 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D52" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D52" parent="Linha5" unique_id=1519314448 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D53" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D53" parent="Linha5" unique_id=305510457 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D54" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D54" parent="Linha5" unique_id=31496548 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D55" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D55" parent="Linha5" unique_id=862883381 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D56" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D56" parent="Linha5" unique_id=537827914 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D57" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D57" parent="Linha5" unique_id=1256106962 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D58" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D58" parent="Linha5" unique_id=2126370709 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D59" parent="Linha5" instance=ExtResource("4_s1qw0")]
+[node name="Node2D59" parent="Linha5" unique_id=901962498 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="Linha6" type="Node2D" parent="."]
+[node name="Linha6" type="Node2D" parent="." unique_id=406732776]
 position = Vector2(0, 360)
 
-[node name="Node2D61" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D61" parent="Linha6" unique_id=1286316905 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D62" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D62" parent="Linha6" unique_id=1436611046 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D63" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D63" parent="Linha6" unique_id=404178875 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D64" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D64" parent="Linha6" unique_id=1150007619 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D65" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D65" parent="Linha6" unique_id=1535699077 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D66" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D66" parent="Linha6" unique_id=194725048 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D67" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D67" parent="Linha6" unique_id=986161532 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D68" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D68" parent="Linha6" unique_id=774416181 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D69" parent="Linha6" instance=ExtResource("4_s1qw0")]
+[node name="Node2D69" parent="Linha6" unique_id=1902366158 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="separador5" type="Sprite2D" parent="."]
+[node name="separador5" type="Sprite2D" parent="." unique_id=1183181357]
 modulate = Color(0.196078, 0.235294, 0.223529, 1)
 z_index = 1
 position = Vector2(3, 432)
@@ -403,7 +402,7 @@ scale = Vector2(2, 3)
 texture = ExtResource("5_fbus5")
 centered = false
 
-[node name="separador6" type="Sprite2D" parent="."]
+[node name="separador6" type="Sprite2D" parent="." unique_id=1381348422]
 modulate = Color(0.196078, 0.235294, 0.223529, 1)
 z_index = 1
 texture_filter = 1
@@ -413,94 +412,94 @@ scale = Vector2(2, 3)
 texture = ExtResource("5_fbus5")
 centered = false
 
-[node name="Linha7" type="Node2D" parent="."]
+[node name="Linha7" type="Node2D" parent="." unique_id=1112372331]
 position = Vector2(0, 432)
 
-[node name="Node2D71" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D71" parent="Linha7" unique_id=1494496674 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D72" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D72" parent="Linha7" unique_id=1711785426 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D73" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D73" parent="Linha7" unique_id=1603643611 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D74" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D74" parent="Linha7" unique_id=1159609358 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D75" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D75" parent="Linha7" unique_id=1355491446 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D76" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D76" parent="Linha7" unique_id=978536127 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D77" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D77" parent="Linha7" unique_id=1497076309 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D78" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D78" parent="Linha7" unique_id=1757528068 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D79" parent="Linha7" instance=ExtResource("4_s1qw0")]
+[node name="Node2D79" parent="Linha7" unique_id=1757276463 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="Linha8" type="Node2D" parent="."]
+[node name="Linha8" type="Node2D" parent="." unique_id=486258921]
 position = Vector2(0, 504)
 
-[node name="Node2D81" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D81" parent="Linha8" unique_id=1438137525 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D82" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D82" parent="Linha8" unique_id=851432370 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D83" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D83" parent="Linha8" unique_id=751413550 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D84" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D84" parent="Linha8" unique_id=502808541 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D85" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D85" parent="Linha8" unique_id=423102677 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D86" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D86" parent="Linha8" unique_id=1898865538 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D87" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D87" parent="Linha8" unique_id=902951891 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D88" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D88" parent="Linha8" unique_id=2053136838 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D89" parent="Linha8" instance=ExtResource("4_s1qw0")]
+[node name="Node2D89" parent="Linha8" unique_id=1600260420 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="Linha9" type="Node2D" parent="."]
+[node name="Linha9" type="Node2D" parent="." unique_id=1417086458]
 position = Vector2(0, 576)
 
-[node name="Node2D91" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D91" parent="Linha9" unique_id=480902036 instance=ExtResource("4_s1qw0")]
 
-[node name="Node2D92" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D92" parent="Linha9" unique_id=1877046240 instance=ExtResource("4_s1qw0")]
 position = Vector2(72, 0)
 
-[node name="Node2D93" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D93" parent="Linha9" unique_id=1654368990 instance=ExtResource("4_s1qw0")]
 position = Vector2(144, 0)
 
-[node name="Node2D94" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D94" parent="Linha9" unique_id=78738552 instance=ExtResource("4_s1qw0")]
 position = Vector2(216, 0)
 
-[node name="Node2D95" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D95" parent="Linha9" unique_id=252477729 instance=ExtResource("4_s1qw0")]
 position = Vector2(288, 0)
 
-[node name="Node2D96" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D96" parent="Linha9" unique_id=271510456 instance=ExtResource("4_s1qw0")]
 position = Vector2(360, 0)
 
-[node name="Node2D97" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D97" parent="Linha9" unique_id=1899321613 instance=ExtResource("4_s1qw0")]
 position = Vector2(432, 0)
 
-[node name="Node2D98" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D98" parent="Linha9" unique_id=634455725 instance=ExtResource("4_s1qw0")]
 position = Vector2(504, 0)
 
-[node name="Node2D99" parent="Linha9" instance=ExtResource("4_s1qw0")]
+[node name="Node2D99" parent="Linha9" unique_id=929443659 instance=ExtResource("4_s1qw0")]
 position = Vector2(576, 0)
 
-[node name="separador7" type="Sprite2D" parent="."]
+[node name="separador7" type="Sprite2D" parent="." unique_id=294949866]
 visible = false
 modulate = Color(0.196078, 0.235294, 0.223529, 1)
 z_index = 1
@@ -509,7 +508,7 @@ scale = Vector2(2, 3)
 texture = ExtResource("5_fbus5")
 centered = false
 
-[node name="separador8" type="Sprite2D" parent="."]
+[node name="separador8" type="Sprite2D" parent="." unique_id=940620369]
 visible = false
 modulate = Color(0.196078, 0.235294, 0.223529, 1)
 z_index = 1
@@ -519,7 +518,7 @@ scale = Vector2(2, 3)
 texture = ExtResource("5_fbus5")
 centered = false
 
-[node name="borda_direita" type="ColorRect" parent="."]
+[node name="borda_direita" type="ColorRect" parent="." unique_id=260261580]
 z_index = 1
 offset_left = 648.0
 offset_right = 651.0
@@ -527,7 +526,7 @@ offset_bottom = 651.0
 mouse_filter = 2
 color = Color(0.52, 0.35, 0.36, 1)
 
-[node name="borda_inferior" type="ColorRect" parent="."]
+[node name="borda_inferior" type="ColorRect" parent="." unique_id=1271721556]
 z_index = 1
 offset_top = 648.0
 offset_right = 651.0

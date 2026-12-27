@@ -7,6 +7,5 @@ labels: enhancement
 
 ## Descrição
 
-## Tarefas
+## Prints/Docs
 
-- [ ]

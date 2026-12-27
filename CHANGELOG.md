@@ -16,7 +16,11 @@ Mudanças posteriores à v0.12.
 - Borda direita e inferior do tabuleiro, que não eram desenhadas.
 - Mais contraste entre as cores das células: seleção em azul forte, mesmo número em âmbar, números fixos em rosa mais saturado e células vazias em creme mais claro.
 
+### Corrigido
+- A partir da segunda partida os números já apareciam como completos e não dava pra vencer (a contagem agora é zerada a cada partida).
+
 ### Interno
+- Testes do jogo em `projeto/tests/` (geração do tabuleiro, menu, teclado, vidas, rascunhos, vitória e derrota), que ficam fora do jogo exportado (#16).
 - Limpeza de scripts seguindo recomendações do Godot: texturas com `preload`, teclas lidas por `keycode` em `_unhandled_key_input`, tipos `bool` corretos, sem variável sombreada nem `_ready`/`_process` vazios, e `jogo.gd` navega as células por uma grade em vez de caminhos em texto.
 - Corrigido: a lista de células do `jogo.gd` crescia a cada nova partida (agora é limpa antes de repopular).
 - Pastas reorganizadas em `projeto/` (jogo Godot) e `web/` (build web).
