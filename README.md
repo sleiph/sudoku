@@ -11,6 +11,23 @@ python3 -m http.server 7777
 ```
 
 
+## Testes
+
+Os testes ficam em `projeto/tests/` e rodam no Godot 4.8, sem addon. Depois de clonar, importe o projeto uma vez:
+
+```shell
+godot --headless --path projeto --import
+```
+
+Pra rodar (sai com código 1 se algum falhar):
+
+```shell
+godot --headless --path projeto -s res://tests/run_tests.gd
+```
+
+Pra criar um teste, adicione uma função `test_*` num arquivo `tests/test_*.gd` que estenda `res://tests/caso_de_teste.gd`.
+
+
 ## Fontes
 
 Título e Jogo - Feita à mão

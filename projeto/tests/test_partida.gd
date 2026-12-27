@@ -1,0 +1,115 @@
+extends "res://tests/caso_de_teste.gd"
+## O caminho do jogador: menu, teclado, vidas, vitória e derrota.
+
+
+func test_jogo_abre_no_menu() -> void:
+	checa(menu.visible, "o menu não está visível")
+	checa(not jogo.visible, "o tabuleiro aparece antes de começar")
+	checa_igual(jogo.grade.size(), 9, "linhas da grade")
+	for linha in jogo.grade:
+		checa_igual(linha.size(), 9, "células na linha")
+
+
+func test_novo_jogo_mostra_o_tabuleiro() -> void:
+	aperta_botao("novo")
+	checa(menu.get_node("botoes/novo/dificuldade").visible, "as dificuldades não apareceram")
+	aperta_botao("novo/dificuldade/facil")
+	checa(jogo.visible, "o tabuleiro não apareceu")
+	checa(not menu.visible, "o menu continuou visível")
+	checa_igual(vidas_restantes(), 3, "vidas")
+	checa(jogo.get_node("interface/tempo").rodando, "o tempo não começou a contar")
+
+
+func test_numero_certo_preenche_a_celula() -> void:
+	comeca()
+	var p: Array = vazias()[0]
+	var nodo: Node = celula(p[0], p[1])
+	seleciona(p[0], p[1])
+	digita(nodo.n)
+	checa(nodo.visivel, "a célula não foi preenchida")
+	checa(nodo.get_node("variavel").visible, "o número não apareceu")
+	checa(not nodo.editavel, "a célula preenchida continua editável")
+	checa_igual(vidas_restantes(), 3, "vidas")
+
+
+func test_teclado_numerico_funciona() -> void:
+	comeca()
+	var p: Array = vazias()[0]
+	var nodo: Node = celula(p[0], p[1])
+	seleciona(p[0], p[1])
+	tecla((KEY_KP_0 + nodo.n) as Key)
+	checa(nodo.visivel, "o teclado numérico não preencheu a célula")
+
+
+func test_numero_errado_tira_uma_vida() -> void:
+	comeca()
+	var p: Array = vazias()[0]
+	seleciona(p[0], p[1])
+	digita(numero_errado(p[0], p[1]))
+	checa(not celula(p[0], p[1]).visivel, "o número errado preencheu a célula")
+	checa_igual(vidas_restantes(), 2, "vidas")
+
+
+func test_celula_ja_preenchida_nao_tira_vida() -> void:
+	comeca()
+	for i in 9:
+		if celula(0, i).visivel:
+			seleciona(0, i)
+			digita(numero_errado(0, i))
+			break
+	checa_igual(vidas_restantes(), 3, "vidas")
+
+
+func test_tres_erros_voltam_ao_menu() -> void:
+	comeca()
+	var p: Array = vazias()[0]
+	seleciona(p[0], p[1])
+	for erro in 3:
+		digita(numero_errado(p[0], p[1]))
+	checa(menu.visible, "o menu não voltou depois do terceiro erro")
+	checa(not jogo.visible, "o tabuleiro continuou visível")
+	checa(not jogo.get_node("interface/tempo").rodando, "o tempo continuou contando")
+
+
+func test_preencher_tudo_vence_a_partida() -> void:
+	comeca("dificil")
+	var faltam: Array = vazias()
+	for indice in faltam.size():
+		var p: Array = faltam[indice]
+		if indice == faltam.size() - 1:
+			checa(jogo.visible, "a partida acabou antes da última célula")
+		seleciona(p[0], p[1])
+		digita(celula(p[0], p[1]).n)
+	checa(menu.visible, "o menu não voltou depois de vencer")
+	checa(not jogo.visible, "o tabuleiro continuou visível")
+	for numero in range(1, 10):
+		checa(numero_completo(numero), "número %d não foi marcado como completo" % numero)
+
+
+func test_rascunho_nao_conta_como_jogada() -> void:
+	comeca()
+	var p: Array = vazias()[0]
+	var nodo: Node = celula(p[0], p[1])
+	var errado: int = numero_errado(p[0], p[1])
+	var nota: Node = nodo.get_node("notas/%d" % errado)
+	seleciona(p[0], p[1])
+
+	digita(errado, true)
+	checa(nota.visible, "o rascunho não apareceu")
+	digita(errado, true)
+	checa(not nota.visible, "o rascunho não saiu ao repetir o número")
+	digita(errado, true)
+	tecla(KEY_BACKSPACE, true)
+	checa(not nota.visible, "Ctrl+Backspace não limpou os rascunhos")
+
+	checa(not nodo.visivel, "o rascunho preencheu a célula")
+	checa_igual(vidas_restantes(), 3, "vidas")
+
+
+func test_setas_dao_a_volta_no_tabuleiro() -> void:
+	comeca()
+	var esquerda: Control = celula(0, 0).get_node("estado")
+	checa_igual(esquerda.focus_neighbor_left, celula(0, 8).get_estado(), "vizinho da esquerda")
+	checa_igual(esquerda.focus_neighbor_top, celula(8, 0).get_estado(), "vizinho de cima")
+	checa_igual(esquerda.focus_neighbor_right, celula(0, 1).get_estado(), "vizinho da direita")
+	checa_igual(esquerda.focus_neighbor_bottom, celula(1, 0).get_estado(), "vizinho de baixo")

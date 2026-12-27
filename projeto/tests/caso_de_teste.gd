@@ -1,0 +1,76 @@
+extends RefCounted
+## Base dos arquivos test_*.gd: checagens e atalhos para jogar como o jogador.
+
+var arvore: SceneTree
+var raiz: Node
+var falhas: Array[String] = []
+var checagens: int = 0
+
+var menu: Node:
+	get: return raiz.get_node("menu")
+var jogo: Node:
+	get: return raiz.get_node("jogo")
+
+
+func checa(condicao: bool, mensagem: String) -> void:
+	checagens += 1
+	if not condicao:
+		falhas.push_back(mensagem)
+
+
+func checa_igual(obtido: Variant, esperado: Variant, mensagem: String) -> void:
+	checa(obtido == esperado, "%s: esperado %s, obtido %s" % [mensagem, esperado, obtido])
+
+
+func aperta_botao(caminho: String) -> void:
+	menu.get_node("botoes/" + caminho).pressed.emit()
+
+
+# Começa uma partida pelos botões do menu: "facil", "medio" ou "dificil".
+func comeca(dificuldade: String = "facil") -> void:
+	aperta_botao("novo")
+	aperta_botao("novo/dificuldade/" + dificuldade)
+
+
+func celula(i: int, j: int) -> Node:
+	return jogo.grade[i][j]
+
+
+# Posições [linha, coluna] das células que o jogador ainda precisa preencher.
+func vazias() -> Array:
+	var lista: Array = []
+	for i in 9:
+		for j in 9:
+			if not celula(i, j).visivel:
+				lista.push_back([i, j])
+	return lista
+
+
+func seleciona(i: int, j: int) -> void:
+	celula(i, j).get_node("estado").grab_focus()
+
+
+# Aperta e solta uma tecla, passando pelo mesmo caminho de input do jogo.
+func tecla(codigo: Key, ctrl: bool = false) -> void:
+	for apertada in [true, false]:
+		var evento: InputEventKey = InputEventKey.new()
+		evento.keycode = codigo
+		evento.ctrl_pressed = ctrl
+		evento.pressed = apertada
+		arvore.root.push_input(evento)
+
+
+func digita(numero: int, ctrl: bool = false) -> void:
+	tecla((KEY_0 + numero) as Key, ctrl)
+
+
+func numero_errado(i: int, j: int) -> int:
+	return celula(i, j).n % 9 + 1
+
+
+func vidas_restantes() -> int:
+	return jogo.get_node("interface/vidas").get_vidas()
+
+
+func numero_completo(numero: int) -> bool:
+	return jogo.get_node("interface/completos/%d" % numero).visible
