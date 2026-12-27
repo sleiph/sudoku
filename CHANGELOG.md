@@ -4,7 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
-Mudanças posteriores à v0.12.
+## [v0.13] - 2026-12-27
 
 ### Adicionado
 - Destaque de todas as células com o mesmo número do selecionado.
