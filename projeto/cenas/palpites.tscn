@@ -1,22 +1,22 @@
-[gd_scene load_steps=12 format=3 uid="uid://by7vr3mu4qaip"]
+[gd_scene format=3 uid="uid://by7vr3mu4qaip"]
 
-[ext_resource type="Script" path="res://scripts/notas.gd" id="1_0holr"]
-[ext_resource type="Texture2D" uid="uid://dmvi8xxty1sc1" path="res://assets/sprites/numeros/1.png" id="1_kml5h"]
-[ext_resource type="Texture2D" uid="uid://c7q5ijrs3uwg4" path="res://assets/sprites/numeros/2.png" id="2_ywt50"]
-[ext_resource type="Texture2D" uid="uid://c4yhd23lagms8" path="res://assets/sprites/numeros/3.png" id="3_qxmxn"]
-[ext_resource type="Script" path="res://scripts/sprite_nodo.gd" id="3_t7jij"]
-[ext_resource type="Texture2D" uid="uid://3ocfr1gu6i6l" path="res://assets/sprites/numeros/4.png" id="4_8otva"]
-[ext_resource type="Texture2D" uid="uid://eke1y43nm7kg" path="res://assets/sprites/numeros/5.png" id="5_hcmur"]
-[ext_resource type="Texture2D" uid="uid://bpus5ouw3d218" path="res://assets/sprites/numeros/6.png" id="6_tlqah"]
-[ext_resource type="Texture2D" uid="uid://cxoy6hcm42yxi" path="res://assets/sprites/numeros/7.png" id="7_aj1cg"]
-[ext_resource type="Texture2D" uid="uid://oqkno1aly52t" path="res://assets/sprites/numeros/8.png" id="8_q63yt"]
-[ext_resource type="Texture2D" uid="uid://bhx6q37t8d7ka" path="res://assets/sprites/numeros/9.png" id="9_v8leq"]
+[ext_resource type="Script" uid="uid://r3anxttymeir" path="res://scripts/notas.gd" id="1_0holr"]
+[ext_resource type="Texture2D" uid="uid://gbafhxyj5lmt" path="res://assets/sprites/numeros/1.png" id="1_kml5h"]
+[ext_resource type="Texture2D" uid="uid://dy45rwjqcqw2t" path="res://assets/sprites/numeros/2.png" id="2_ywt50"]
+[ext_resource type="Texture2D" uid="uid://dvvtenk4igboq" path="res://assets/sprites/numeros/3.png" id="3_qxmxn"]
+[ext_resource type="Script" uid="uid://pamq3r7qaqqm" path="res://scripts/sprite_nodo.gd" id="3_t7jij"]
+[ext_resource type="Texture2D" uid="uid://dyvbeffyti3ge" path="res://assets/sprites/numeros/4.png" id="4_8otva"]
+[ext_resource type="Texture2D" uid="uid://c5iwflywwlsl6" path="res://assets/sprites/numeros/5.png" id="5_hcmur"]
+[ext_resource type="Texture2D" uid="uid://bg3v3janvxgx4" path="res://assets/sprites/numeros/6.png" id="6_tlqah"]
+[ext_resource type="Texture2D" uid="uid://dv880qalndieg" path="res://assets/sprites/numeros/7.png" id="7_aj1cg"]
+[ext_resource type="Texture2D" uid="uid://chbohhonb2bwe" path="res://assets/sprites/numeros/8.png" id="8_q63yt"]
+[ext_resource type="Texture2D" uid="uid://csaicqh8skobg" path="res://assets/sprites/numeros/9.png" id="9_v8leq"]
 
-[node name="palpites" type="Node2D"]
+[node name="palpites" type="Node2D" unique_id=885989936]
 modulate = Color(0.352941, 0.27451, 0.313726, 1)
 script = ExtResource("1_0holr")
 
-[node name="1" type="Sprite2D" parent="."]
+[node name="1" type="Sprite2D" parent="." unique_id=1552421773]
 self_modulate = Color(0.705882, 0.588235, 0.588235, 1)
 texture_filter = 1
 position = Vector2(0, 48)
@@ -24,7 +24,7 @@ texture = ExtResource("1_kml5h")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="2" type="Sprite2D" parent="."]
+[node name="2" type="Sprite2D" parent="." unique_id=752879610]
 self_modulate = Color(0.588235, 0.705882, 0.588235, 1)
 texture_filter = 1
 position = Vector2(24, 48)
@@ -32,7 +32,7 @@ texture = ExtResource("2_ywt50")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="3" type="Sprite2D" parent="."]
+[node name="3" type="Sprite2D" parent="." unique_id=439128348]
 self_modulate = Color(0.588235, 0.588235, 0.705882, 1)
 texture_filter = 1
 position = Vector2(48, 48)
@@ -40,7 +40,7 @@ texture = ExtResource("3_qxmxn")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="4" type="Sprite2D" parent="."]
+[node name="4" type="Sprite2D" parent="." unique_id=1682974011]
 self_modulate = Color(0.470588, 0.588235, 0.588235, 1)
 texture_filter = 1
 position = Vector2(0, 24)
@@ -48,7 +48,7 @@ texture = ExtResource("4_8otva")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="5" type="Sprite2D" parent="."]
+[node name="5" type="Sprite2D" parent="." unique_id=1511880041]
 self_modulate = Color(0.588235, 0.470588, 0.588235, 1)
 texture_filter = 1
 position = Vector2(24, 24)
@@ -56,7 +56,7 @@ texture = ExtResource("5_hcmur")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="6" type="Sprite2D" parent="."]
+[node name="6" type="Sprite2D" parent="." unique_id=1968528642]
 self_modulate = Color(0.588235, 0.588235, 0.470588, 1)
 texture_filter = 1
 position = Vector2(48, 24)
@@ -64,14 +64,14 @@ texture = ExtResource("6_tlqah")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="7" type="Sprite2D" parent="."]
+[node name="7" type="Sprite2D" parent="." unique_id=316022902]
 self_modulate = Color(0.588235, 0.470588, 0.470588, 1)
 texture_filter = 1
 texture = ExtResource("7_aj1cg")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="8" type="Sprite2D" parent="."]
+[node name="8" type="Sprite2D" parent="." unique_id=215765072]
 self_modulate = Color(0.470588, 0.588235, 0.470588, 1)
 texture_filter = 1
 position = Vector2(24, 0)
@@ -79,7 +79,7 @@ texture = ExtResource("8_q63yt")
 centered = false
 script = ExtResource("3_t7jij")
 
-[node name="9" type="Sprite2D" parent="."]
+[node name="9" type="Sprite2D" parent="." unique_id=1031951948]
 self_modulate = Color(0.470588, 0.470588, 0.588235, 1)
 texture_filter = 1
 position = Vector2(48, 0)
