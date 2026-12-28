@@ -1,6 +1,9 @@
 extends Node
 
 
+const CHEIA: Texture2D = preload("res://assets/sprites/ui/vida.png")
+const PERDIDA: Texture2D = preload("res://assets/sprites/ui/vida_perdida.png")
+
 @onready var vidas: Array[Node] = [get_node("1"), get_node("2"), get_node("3")]
 
 var n_vidas = 3
@@ -11,10 +14,9 @@ func get_vidas() -> int:
 func carrega_vidas() -> void:
 	n_vidas = 3
 	for vida in vidas:
-		vida.set_visivel(true)
+		vida.texture = CHEIA
 
 func dano() -> void:
 	if n_vidas >= 1:
 		n_vidas = n_vidas-1
-		var vida: Node = vidas[n_vidas]
-		vida.set_visivel(false)
+		vidas[n_vidas].texture = PERDIDA
