@@ -118,5 +118,14 @@ func vidas_restantes() -> int:
 	return jogo.get_node("interface/vidas").get_vidas()
 
 
+# Nome da imagem de cada coração visível, da esquerda para a direita.
+func coracoes() -> Array:
+	var lista: Array = []
+	for nome in ["1", "2", "3"]:
+		var vida: Sprite2D = jogo.get_node("interface/vidas/" + nome)
+		lista.push_back(vida.texture.resource_path.get_file() if vida.visible else "")
+	return lista
+
+
 func numero_completo(numero: int) -> bool:
 	return jogo.get_node("interface/completos/%d" % numero).visible

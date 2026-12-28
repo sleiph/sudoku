@@ -48,6 +48,7 @@ func test_numero_errado_tira_uma_vida() -> void:
 	digita(numero_errado(p[0], p[1]))
 	checa(not celula(p[0], p[1]).visivel, "o número errado preencheu a célula")
 	checa_igual(vidas_restantes(), 2, "vidas")
+	checa_igual(coracoes(), ["vida.png", "vida.png", "vida_perdida.png"], "corações")
 
 
 func test_celula_ja_preenchida_nao_tira_vida() -> void:
@@ -132,8 +133,10 @@ func test_nova_partida_depois_do_fim_libera_o_tabuleiro() -> void:
 	comeca()
 	var cor: Color = jogo.get_node("interface/tempo").modulate
 	perde()
+	checa_igual(coracoes(), ["vida_perdida.png", "vida_perdida.png", "vida_perdida.png"], "corações")
 	await volta_ao_menu()
 	comeca()
+	checa_igual(coracoes(), ["vida.png", "vida.png", "vida.png"], "corações da nova partida")
 	checa(not fim.visible, "a tela de fim continuou na frente")
 	checa_igual(jogo.get_node("interface/tempo").modulate, cor, "cor do tempo")
 	checa_igual(jogo.get_node("interface/tempo").z_index, 0, "altura do tempo")
