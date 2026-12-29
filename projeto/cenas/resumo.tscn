@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://fuksmpop636p"]
+
+[ext_resource type="Script" uid="uid://c3lkcy12wovot" path="res://scripts/resumo.gd" id="1_resumo"]
+[ext_resource type="FontFile" uid="uid://byu824l5e11es" path="res://assets/fontes/VT323-Regular.ttf" id="2_fonte"]
+[ext_resource type="Texture2D" uid="uid://wil8j02wdjmj" path="res://assets/sprites/ui/vida.png" id="3_vida"]
+[ext_resource type="Script" uid="uid://bxgnbbrrupo17" path="res://scripts/tempo.gd" id="4_tempo"]
+
+[sub_resource type="FontVariation" id="FontVariation_resumo"]
+base_font = ExtResource("2_fonte")
+opentype_features = {
+1818847073: 0
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_resumo"]
+font = SubResource("FontVariation_resumo")
+font_size = 36
+font_color = Color(0.188235, 0.0941176, 0.188235, 1)
+
+[node name="resumo" type="Node2D" unique_id=742748581]
+visible = false
+script = ExtResource("1_resumo")
+
+[node name="dificuldade" type="Label" parent="." unique_id=533012317]
+offset_top = 12.0
+offset_right = 144.0
+offset_bottom = 48.0
+text = "Fácil"
+label_settings = SubResource("LabelSettings_resumo")
+horizontal_alignment = 1
+
+[node name="vidas" type="Node2D" parent="." unique_id=785341242]
+position = Vector2(6, 50)
+
+[node name="1" type="Sprite2D" parent="vidas" unique_id=862277525]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_vida")
+centered = false
+
+[node name="2" type="Sprite2D" parent="vidas" unique_id=1416585511]
+texture_filter = 1
+position = Vector2(42, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("3_vida")
+centered = false
+
+[node name="3" type="Sprite2D" parent="vidas" unique_id=1706884394]
+texture_filter = 1
+position = Vector2(84, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("3_vida")
+centered = false
+
+[node name="tempo" type="Node2D" parent="." unique_id=1194513665]
+modulate = Color(0.188235, 0.0941176, 0.188235, 1)
+position = Vector2(18, 104)
+script = ExtResource("4_tempo")

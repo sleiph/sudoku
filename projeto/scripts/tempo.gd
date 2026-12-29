@@ -1,7 +1,7 @@
 extends Node2D
 
 
-const LARGURA: int = 22
+const LARGURA: int = 20
 
 var texturas: Array[Texture2D] = []
 var dois_pontos: Texture2D = preload("res://assets/sprites/ui/dois_pontos.png")
@@ -35,6 +35,12 @@ func _process(delta: float) -> void:
 func inicia() -> void:
 	segundos = 0.0
 	rodando = true
+	atualiza()
+
+# Mostra um tempo já contado, sem contar mais
+func mostra(total: float) -> void:
+	segundos = total
+	rodando = false
 	atualiza()
 
 # Para a contagem, mantendo o valor final

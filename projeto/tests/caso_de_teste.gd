@@ -1,6 +1,10 @@
 extends RefCounted
 ## Base dos arquivos test_*.gd: checagens e atalhos para jogar como o jogador.
 
+const CENA_PRINCIPAL: String = "res://cenas/ontqsu.tscn"
+# Histórico só dos testes, pra não apagar o do jogador.
+const ARQUIVO_PARTIDAS: String = "user://partidas_teste.json"
+
 var arvore: SceneTree
 var raiz: Node
 var falhas: Array[String] = []
@@ -11,6 +15,26 @@ var jogo: Node:
 	get: return raiz.get_node("jogo")
 var fim: Node:
 	get: return jogo.get_node("fim")
+
+
+# Abre o jogo na tela inicial.
+func abre() -> void:
+	raiz = load(CENA_PRINCIPAL).instantiate()
+	raiz.get_node("menu").arquivo_partidas = ARQUIVO_PARTIDAS
+	arvore.root.add_child(raiz)
+	await arvore.process_frame
+
+
+# Fecha o jogo e abre de novo.
+func reabre() -> void:
+	await arvore.process_frame
+	raiz.free()
+	await abre()
+
+
+func apaga_historico() -> void:
+	if FileAccess.file_exists(ARQUIVO_PARTIDAS):
+		DirAccess.remove_absolute(ARQUIVO_PARTIDAS)
 
 
 func checa(condicao: bool, mensagem: String) -> void:

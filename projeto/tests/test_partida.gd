@@ -147,6 +147,92 @@ func test_nova_partida_depois_do_fim_libera_o_tabuleiro() -> void:
 	checa(celula(p[0], p[1]).visivel, "o tabuleiro continuou travado")
 
 
+# O que o quadrado da tela inicial mostra, ou vazio se ele está escondido.
+func resumo(posicao: int) -> Dictionary:
+	var no: Node = menu.get_node("partidas/%d" % posicao)
+	if not no.visible:
+		return {}
+	return {
+		"dificuldade": no.get_node("dificuldade").text,
+		"coracoes": no.get_node("vidas").get_children().map(
+			func(vida): return vida.texture.resource_path.get_file()),
+		"tempo": no.get_node("tempo").segundos,
+	}
+
+
+func test_tela_inicial_comeca_sem_partidas() -> void:
+	for posicao in [1, 2, 3]:
+		checa_igual(resumo(posicao), {}, "quadrado %d" % posicao)
+
+
+func test_tela_inicial_mostra_a_ultima_partida() -> void:
+	comeca("medio")
+	seleciona(vazias()[0][0], vazias()[0][1])
+	digita(numero_errado(vazias()[0][0], vazias()[0][1]))
+	jogo.get_node("interface/tempo").segundos = 582.0
+	vence()
+	await volta_ao_menu()
+
+	checa_igual(resumo(1), {
+		"dificuldade": "Médio",
+		"coracoes": ["vida.png", "vida.png", "vida_perdida.png"],
+		"tempo": jogo.get_node("interface/tempo").segundos,
+	}, "quadrado 1")
+	checa(resumo(1).get("tempo", 0.0) >= 582.0, "o tempo da partida se perdeu")
+	checa_igual(resumo(2), {}, "quadrado 2")
+	checa_igual(resumo(3), {}, "quadrado 3")
+
+
+func test_tela_inicial_guarda_as_tres_ultimas_partidas() -> void:
+	for dificuldade in ["facil", "medio", "dificil", "facil"]:
+		comeca(dificuldade)
+		if dificuldade == "medio":
+			vence()
+		else:
+			perde()
+		await volta_ao_menu()
+
+	var nomes: Array = [1, 2, 3].map(func(p): return resumo(p).get("dificuldade", ""))
+	checa_igual(nomes, ["Fácil", "Difícil", "Médio"], "da mais recente pra mais antiga")
+	checa_igual(resumo(1).get("coracoes"),
+		["vida_perdida.png", "vida_perdida.png", "vida_perdida.png"], "derrota")
+	checa_igual(resumo(3).get("coracoes"), ["vida.png", "vida.png", "vida.png"], "vitória")
+
+
+func test_historico_continua_depois_de_reabrir() -> void:
+	comeca("medio")
+	vence()
+	await volta_ao_menu()
+	comeca("dificil")
+	perde()
+	await volta_ao_menu()
+	var antes: Array = [resumo(1), resumo(2)]
+
+	await reabre()
+	checa_igual([resumo(1), resumo(2)], antes, "histórico depois de reabrir")
+	checa_igual(resumo(3), {}, "quadrado 3")
+
+	comeca("facil")
+	perde()
+	await volta_ao_menu()
+	await reabre()
+	var nomes: Array = [1, 2, 3].map(func(p): return resumo(p).get("dificuldade", ""))
+	checa_igual(nomes, ["Fácil", "Difícil", "Médio"], "partida nova junto das salvas")
+
+
+func test_historico_estragado_nao_atrapalha_o_jogo() -> void:
+	for conteudo in ["isso não é json", "{}", "[1, {\"dificuldade\": \"Fácil\"}]"]:
+		FileAccess.open(ARQUIVO_PARTIDAS, FileAccess.WRITE).store_string(conteudo)
+		await reabre()
+		checa_igual(resumo(1), {}, "quadrado 1 com o arquivo " + conteudo)
+
+	comeca()
+	perde()
+	await volta_ao_menu()
+	await reabre()
+	checa_igual(resumo(1).get("dificuldade"), "Fácil", "o arquivo não foi regravado")
+
+
 func test_segunda_partida_comeca_do_zero() -> void:
 	comeca()
 	vence()

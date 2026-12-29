@@ -56,7 +56,7 @@ script = ExtResource("3_i568i")
 
 [node name="tempo" type="Node2D" parent="interface" unique_id=1423132139]
 modulate = Color(0.188235, 0.0941176, 0.188235, 1)
-position = Vector2(300, 21)
+position = Vector2(275, 21)
 script = ExtResource("13_tempo")
 
 [node name="completos" type="Node2D" parent="interface" unique_id=1192913833]
@@ -535,7 +535,7 @@ offset_bottom = 651.0
 mouse_filter = 2
 color = Color(0.52, 0.35, 0.36, 1)
 
-[node name="fim" parent="." instance=ExtResource("14_fim")]
+[node name="fim" parent="." unique_id=816518763 instance=ExtResource("14_fim")]
 visible = false
 z_index = 10
 position = Vector2(-24, -96)
