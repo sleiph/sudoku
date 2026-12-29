@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### Adicionado
 - Telas de vitória e derrota sobre o jogo terminado, com a dificuldade, o tempo, as vidas que sobraram (na vitória) e o aviso piscante "Enter para jogar novamente", que leva à tela inicial (#5).
 - Cada vida perdida aparece como um coração partido no lugar do coração cheio (#24).
+- A tela inicial mostra as três últimas partidas terminadas, com a dificuldade, as vidas que sobraram (três corações partidos na derrota) e o tempo. A mais recente fica à esquerda, embaixo do Q, e a lista zera ao fechar o jogo (#20).
 
 ### Corrigido
 - O destaque do mesmo número agora aparece também nas células fixas, e não sobra de uma partida para a outra.

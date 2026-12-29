@@ -1,6 +1,8 @@
 extends Node
 
 
+signal partida_terminada(nome_dificuldade: String, n_vidas: int, segundos: float)
+
 @onready var vidas: Node = get_node("interface/vidas")
 
 @onready var completos: Node = get_node("interface/completos")
@@ -193,6 +195,7 @@ func termina_jogo(venceu: bool) -> void:
 	animacao_tempo = create_tween()
 	animacao_tempo.tween_property(tempo, "modulate", Color.WHITE, fim.DURACAO)
 	fim.mostra(venceu, dificuldade)
+	partida_terminada.emit(dificuldade, vidas.get_vidas(), tempo.segundos)
 
 func esconde_fim() -> void:
 	if animacao_tempo:
