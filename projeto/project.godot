@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=696
 window/size/viewport_height=792
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/handheld/orientation=1
 
 [gui]
@@ -51,5 +53,5 @@ texture={
 
 textures/vram_compression/import_etc2_astc=true
 2d/shadow_atlas/size=224
-2d/snap/snap_2d_transforms_to_pixel=true
+environment/defaults/default_clear_color=Color(0.784314, 0.862745, 0.988235, 1)
 2d/snap/snap_2d_vertices_to_pixel=true
