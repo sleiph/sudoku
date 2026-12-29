@@ -199,6 +199,40 @@ func test_tela_inicial_guarda_as_tres_ultimas_partidas() -> void:
 	checa_igual(resumo(3).get("coracoes"), ["vida.png", "vida.png", "vida.png"], "vitória")
 
 
+func test_historico_continua_depois_de_reabrir() -> void:
+	comeca("medio")
+	vence()
+	await volta_ao_menu()
+	comeca("dificil")
+	perde()
+	await volta_ao_menu()
+	var antes: Array = [resumo(1), resumo(2)]
+
+	await reabre()
+	checa_igual([resumo(1), resumo(2)], antes, "histórico depois de reabrir")
+	checa_igual(resumo(3), {}, "quadrado 3")
+
+	comeca("facil")
+	perde()
+	await volta_ao_menu()
+	await reabre()
+	var nomes: Array = [1, 2, 3].map(func(p): return resumo(p).get("dificuldade", ""))
+	checa_igual(nomes, ["Fácil", "Difícil", "Médio"], "partida nova junto das salvas")
+
+
+func test_historico_estragado_nao_atrapalha_o_jogo() -> void:
+	for conteudo in ["isso não é json", "{}", "[1, {\"dificuldade\": \"Fácil\"}]"]:
+		FileAccess.open(ARQUIVO_PARTIDAS, FileAccess.WRITE).store_string(conteudo)
+		await reabre()
+		checa_igual(resumo(1), {}, "quadrado 1 com o arquivo " + conteudo)
+
+	comeca()
+	perde()
+	await volta_ao_menu()
+	await reabre()
+	checa_igual(resumo(1).get("dificuldade"), "Fácil", "o arquivo não foi regravado")
+
+
 func test_segunda_partida_comeca_do_zero() -> void:
 	comeca()
 	vence()
