@@ -12,6 +12,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### Corrigido
 - O destaque do mesmo número agora aparece também nas células fixas, e não sobra de uma partida para a outra.
 - A célula clicada com o mouse volta a ficar em azul (antes a seleção só aparecia pelo teclado).
+- Ao maximizar ou redimensionar a janela, o jogo cresce mantendo a proporção e fica centralizado, com as sobras na cor do fundo (#14).
 
 ## [v0.13] - 2026-12-27
 
