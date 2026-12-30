@@ -13,6 +13,10 @@ signal partida_terminada(nome_dificuldade: String, n_vidas: int, segundos: float
 
 @onready var fim: Node = get_node("fim")
 
+@onready var painel: Node = get_node("painel")
+
+@onready var ajuda: Node = get_node("ajuda")
+
 @onready var cor_tempo: Color = tempo.modulate
 
 var grade: Array[Array] = []
@@ -29,6 +33,10 @@ var animacao_tempo: Tween = null
 func _ready() -> void:
 	monta_grade()
 	fim.continuar.connect(volta_ao_menu)
+	painel.ajuda_pedida.connect(ajuda.abre)
+	# O tempo não conta enquanto o jogador lê a ajuda.
+	ajuda.abriu.connect(tempo.para)
+	ajuda.fechou.connect(tempo.continua)
 
 # Agrupa as células em grade[linha][coluna], sem depender dos nomes dos nós.
 func monta_grade() -> void:
@@ -38,6 +46,7 @@ func monta_grade() -> void:
 
 func comeca_jogo(tamanho: int, faltantes: int, nome_dificuldade: String) -> void:
 	dificuldade = nome_dificuldade
+	ajuda.fecha()
 	esconde_fim()
 	inicia_arrays()
 	vidas.carrega_vidas()

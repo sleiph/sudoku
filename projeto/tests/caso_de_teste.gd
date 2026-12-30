@@ -77,9 +77,12 @@ func seleciona(i: int, j: int) -> void:
 
 # Clica com o mouse no meio da célula, como o jogador.
 func clica(i: int, j: int) -> void:
+	clica_em(celula(i, j).get_node("estado"))
+
+
+func clica_em(botao: Control) -> void:
 	# Sem tela a janela nasce pequena demais e o clique cairia fora dela.
-	arvore.root.size = Vector2i(696, 792)
-	var botao: Control = celula(i, j).get_node("estado")
+	arvore.root.size = Vector2i(936, 792)
 	for apertado in [true, false]:
 		var evento: InputEventMouseButton = InputEventMouseButton.new()
 		evento.button_index = MOUSE_BUTTON_LEFT

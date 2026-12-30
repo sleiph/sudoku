@@ -43,9 +43,13 @@ func mostra(total: float) -> void:
 	rodando = false
 	atualiza()
 
-# Para a contagem, mantendo o valor final
+# Para a contagem, mantendo o valor atual
 func para() -> void:
 	rodando = false
+
+# Volta a contar de onde parou
+func continua() -> void:
+	rodando = true
 
 func atualiza() -> void:
 	var total: int = int(segundos)

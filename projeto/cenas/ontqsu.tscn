@@ -7,12 +7,12 @@
 [node name="ontqsu" type="Node2D" unique_id=1714399455]
 
 [node name="camera" type="Camera2D" parent="."]
-position = Vector2(348, 396)
+position = Vector2(468, 396)
 
 [node name="fundo" type="Sprite2D" parent="." unique_id=335788744]
 modulate = Color(0.784314, 0.862745, 0.988235, 1)
 z_index = -5
-scale = Vector2(8, 8)
+scale = Vector2(11, 8)
 texture = ExtResource("1_m7xp7")
 centered = false
 
@@ -20,4 +20,4 @@ centered = false
 position = Vector2(24, 96)
 
 [node name="menu" parent="." unique_id=2052174899 instance=ExtResource("3_p2e85")]
-position = Vector2(24, 72)
+position = Vector2(144, 72)

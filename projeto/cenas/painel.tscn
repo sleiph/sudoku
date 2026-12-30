@@ -1,0 +1,327 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/painel.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/desfazer_normal.png" id="desfazer_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/desfazer_pressionado.png" id="desfazer_pressionado"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/desfazer_destaque.png" id="desfazer_destaque"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/apagar_normal.png" id="apagar_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/apagar_pressionado.png" id="apagar_pressionado"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/apagar_destaque.png" id="apagar_destaque"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/rascunho_normal.png" id="rascunho_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/rascunho_pressionado.png" id="rascunho_pressionado"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/rascunho_destaque.png" id="rascunho_destaque"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/pausa_normal.png" id="pausa_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/pausa_pressionado.png" id="pausa_pressionado"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/pausa_destaque.png" id="pausa_destaque"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/ajuda_normal.png" id="ajuda_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/ajuda_pressionado.png" id="ajuda_pressionado"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/ajuda_destaque.png" id="ajuda_destaque"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/config_normal.png" id="config_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/config_pressionado.png" id="config_pressionado"]
+[ext_resource type="Texture2D" path="res://assets/sprites/painel/config_destaque.png" id="config_destaque"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/1.png" id="num1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/2.png" id="num2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/3.png" id="num3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/4.png" id="num4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/5.png" id="num5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/6.png" id="num6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/7.png" id="num7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/8.png" id="num8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/numeros/9.png" id="num9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nodo/fundo_nodo_d.png" id="tecla"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nodo/frame.png" id="frame"]
+
+[node name="painel" type="Node2D"]
+script = ExtResource("script")
+
+[node name="desfazer" type="TextureButton" parent="."]
+self_modulate = Color(0.282353, 0.282353, 1, 1)
+texture_filter = 1
+offset_left = 0.0
+offset_top = 72.0
+offset_right = 24.0
+offset_bottom = 96.0
+scale = Vector2(3, 3)
+tooltip_text = "Desfazer (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("desfazer_normal")
+texture_pressed = ExtResource("desfazer_pressionado")
+texture_hover = ExtResource("desfazer_destaque")
+
+[node name="apagar" type="TextureButton" parent="."]
+self_modulate = Color(0.282353, 0.282353, 1, 1)
+texture_filter = 1
+offset_left = 72.0
+offset_top = 72.0
+offset_right = 96.0
+offset_bottom = 96.0
+scale = Vector2(3, 3)
+tooltip_text = "Apagar (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("apagar_normal")
+texture_pressed = ExtResource("apagar_pressionado")
+texture_hover = ExtResource("apagar_destaque")
+
+[node name="rascunho" type="TextureButton" parent="."]
+self_modulate = Color(0.282353, 0.282353, 1, 1)
+texture_filter = 1
+offset_left = 144.0
+offset_top = 72.0
+offset_right = 168.0
+offset_bottom = 96.0
+scale = Vector2(3, 3)
+tooltip_text = "Rascunho (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("rascunho_normal")
+texture_pressed = ExtResource("rascunho_pressionado")
+texture_hover = ExtResource("rascunho_destaque")
+
+[node name="pausa" type="TextureButton" parent="."]
+self_modulate = Color(1, 0, 0.282353, 1)
+texture_filter = 1
+offset_left = 0.0
+offset_top = 576.0
+offset_right = 24.0
+offset_bottom = 600.0
+scale = Vector2(3, 3)
+tooltip_text = "Pausar (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("pausa_normal")
+texture_pressed = ExtResource("pausa_pressionado")
+texture_hover = ExtResource("pausa_destaque")
+
+[node name="ajuda" type="TextureButton" parent="."]
+self_modulate = Color(1, 0, 0.282353, 1)
+texture_filter = 1
+offset_left = 72.0
+offset_top = 576.0
+offset_right = 96.0
+offset_bottom = 600.0
+scale = Vector2(3, 3)
+tooltip_text = "Ajuda (H)"
+focus_mode = 0
+texture_normal = ExtResource("ajuda_normal")
+texture_pressed = ExtResource("ajuda_pressionado")
+texture_hover = ExtResource("ajuda_destaque")
+
+[node name="config" type="TextureButton" parent="."]
+self_modulate = Color(1, 0, 0.282353, 1)
+texture_filter = 1
+offset_left = 144.0
+offset_top = 576.0
+offset_right = 168.0
+offset_bottom = 600.0
+scale = Vector2(3, 3)
+tooltip_text = "Configurações (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("config_normal")
+texture_pressed = ExtResource("config_pressionado")
+texture_hover = ExtResource("config_destaque")
+
+[node name="teclado" type="Node2D" parent="."]
+position = Vector2(0, 216)
+
+[node name="7" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 24.0
+offset_bottom = 24.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 7 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/7"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/7"]
+self_modulate = Color(0.470588, 0.37647, 0.37647, 1)
+texture = ExtResource("num7")
+centered = false
+
+[node name="8" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 72.0
+offset_top = 0.0
+offset_right = 96.0
+offset_bottom = 24.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 8 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/8"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/8"]
+self_modulate = Color(0.37647, 0.470588, 0.37647, 1)
+texture = ExtResource("num8")
+centered = false
+
+[node name="9" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 144.0
+offset_top = 0.0
+offset_right = 168.0
+offset_bottom = 24.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 9 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/9"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/9"]
+self_modulate = Color(0.37647, 0.37647, 0.470588, 1)
+texture = ExtResource("num9")
+centered = false
+
+[node name="4" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 0.0
+offset_top = 72.0
+offset_right = 24.0
+offset_bottom = 96.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 4 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/4"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/4"]
+self_modulate = Color(0.37647, 0.470588, 0.470588, 1)
+texture = ExtResource("num4")
+centered = false
+
+[node name="5" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 72.0
+offset_top = 72.0
+offset_right = 96.0
+offset_bottom = 96.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 5 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/5"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/5"]
+self_modulate = Color(0.470588, 0.37647, 0.470588, 1)
+texture = ExtResource("num5")
+centered = false
+
+[node name="6" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 144.0
+offset_top = 72.0
+offset_right = 168.0
+offset_bottom = 96.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 6 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/6"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/6"]
+self_modulate = Color(0.470588, 0.470588, 0.37647, 1)
+texture = ExtResource("num6")
+centered = false
+
+[node name="1" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 0.0
+offset_top = 144.0
+offset_right = 24.0
+offset_bottom = 168.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 1 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/1"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/1"]
+self_modulate = Color(0.564706, 0.470588, 0.470588, 1)
+texture = ExtResource("num1")
+centered = false
+
+[node name="2" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 72.0
+offset_top = 144.0
+offset_right = 96.0
+offset_bottom = 168.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 2 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/2"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/2"]
+self_modulate = Color(0.470588, 0.564706, 0.470588, 1)
+texture = ExtResource("num2")
+centered = false
+
+[node name="3" type="TextureButton" parent="teclado"]
+texture_filter = 1
+offset_left = 144.0
+offset_top = 144.0
+offset_right = 168.0
+offset_bottom = 168.0
+scale = Vector2(3, 3)
+tooltip_text = "Número 3 (em breve)"
+focus_mode = 0
+texture_normal = ExtResource("tecla")
+
+[node name="frame" type="Sprite2D" parent="teclado/3"]
+self_modulate = Color(0.65, 0.45, 0.47, 1)
+texture = ExtResource("frame")
+centered = false
+
+[node name="numero" type="Sprite2D" parent="teclado/3"]
+self_modulate = Color(0.470588, 0.470588, 0.564706, 1)
+texture = ExtResource("num3")
+centered = false
+
+[node name="borda_direita" type="ColorRect" parent="teclado"]
+offset_left = 216.0
+offset_top = 0.0
+offset_right = 219.0
+offset_bottom = 219.0
+mouse_filter = 2
+color = Color(0.52, 0.35, 0.36, 1)
+
+[node name="borda_inferior" type="ColorRect" parent="teclado"]
+offset_left = 0.0
+offset_top = 216.0
+offset_right = 219.0
+offset_bottom = 219.0
+mouse_filter = 2
+color = Color(0.52, 0.35, 0.36, 1)
