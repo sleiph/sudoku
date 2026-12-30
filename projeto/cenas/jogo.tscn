@@ -538,14 +538,14 @@ mouse_filter = 2
 color = Color(0.52, 0.35, 0.36, 1)
 
 [node name="painel" parent="." instance=ExtResource("15_painel")]
-position = Vector2(672, 0)
+position = Vector2(723, 0)
 
 [node name="ajuda" parent="." instance=ExtResource("16_ajuda")]
 visible = false
 z_index = 9
-position = Vector2(-24, -96)
+position = Vector2(-72, -96)
 
 [node name="fim" parent="." unique_id=816518763 instance=ExtResource("14_fim")]
 visible = false
 z_index = 10
-position = Vector2(-24, -96)
+position = Vector2(-72, -96)

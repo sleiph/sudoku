@@ -19,6 +19,9 @@ var fim: Node:
 
 # Abre o jogo na tela inicial.
 func abre() -> void:
+	# Sem tela a janela nasce pequena demais e o clique cairia fora dela. O
+	# tamanho é ajustado antes, porque a câmera só o considera no quadro seguinte.
+	arvore.root.size = Vector2i(1086, 792)
 	raiz = load(CENA_PRINCIPAL).instantiate()
 	raiz.get_node("menu").arquivo_partidas = ARQUIVO_PARTIDAS
 	arvore.root.add_child(raiz)
@@ -81,8 +84,6 @@ func clica(i: int, j: int) -> void:
 
 
 func clica_em(botao: Control) -> void:
-	# Sem tela a janela nasce pequena demais e o clique cairia fora dela.
-	arvore.root.size = Vector2i(936, 792)
 	for apertado in [true, false]:
 		var evento: InputEventMouseButton = InputEventMouseButton.new()
 		evento.button_index = MOUSE_BUTTON_LEFT
