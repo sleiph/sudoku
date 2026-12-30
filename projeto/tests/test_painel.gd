@@ -65,11 +65,15 @@ func test_tabuleiro_nao_recebe_nada_com_a_ajuda_aberta() -> void:
 	checa_igual(vidas_restantes(), 3, "vidas")
 	checa(nodo.get_node("estado").has_focus(), "a seleção andou com a ajuda aberta")
 
-	# O clique fora da janela só fecha a ajuda, sem selecionar a célula de baixo.
+	# A janela cobre o tabuleiro: clicar nela não seleciona a célula de baixo.
 	var fixa: int = range(9).filter(func(i): return celula(i, 0).visivel)[0]
 	clica(fixa, 0)
-	checa(not ajuda().visible, "o clique fora não fechou a ajuda")
+	checa(ajuda().visible, "o clique dentro da janela fechou a ajuda")
 	checa(nodo.get_node("estado").has_focus(), "o clique atravessou a ajuda")
+
+	clica_em(botao("pausa"))
+	checa(not ajuda().visible, "o clique fora não fechou a ajuda")
+	checa(nodo.get_node("estado").has_focus(), "a célula perdeu a seleção")
 	digita(nodo.n)
 	checa(nodo.visivel, "o tabuleiro não voltou a responder")
 
@@ -90,3 +94,36 @@ func test_nova_partida_comeca_com_a_ajuda_fechada() -> void:
 	comeca()
 	checa(not ajuda().visible, "a ajuda continuou aberta")
 	checa(tempo().rodando, "o tempo não começou a contar")
+
+
+func test_ajuda_cobre_o_tabuleiro() -> void:
+	comeca()
+	tecla(KEY_H)
+	var janela: Control = ajuda().get_node("janela")
+	checa_igual(janela.get_global_rect().position, celula(0, 0).global_position, "canto da janela")
+	checa_igual(janela.size, Vector2(651, 651), "tamanho da janela")
+
+
+# Cada quadro cabe na área dos atalhos, sem passar por cima de outro.
+func confere_quadros(grade: Control, quantidade: int) -> void:
+	checa_igual(grade.get_child_count(), quantidade, "quadros")
+	var areas: Array[Rect2] = []
+	for quadro: Control in grade.get_children():
+		var area: Rect2 = quadro.get_rect()
+		checa(Rect2(Vector2.ZERO, grade.size).encloses(area), "quadro fora da área: %s" % area)
+		for outra in areas:
+			checa(not area.intersects(outra), "quadros sobrepostos: %s e %s" % [area, outra])
+		areas.push_back(area)
+		for tecla: Control in quadro.get_children():
+			if not tecla is Label:
+				checa(Rect2(Vector2.ZERO, quadro.size).encloses(tecla.get_rect()), "tecla fora do quadro")
+
+
+func test_atalhos_se_arrumam_ate_oito_quadros() -> void:
+	var grade: Control = ajuda().get_node("janela/atalhos")
+	confere_quadros(grade, 6)
+
+	var oito: Array[Dictionary] = grade.ATALHOS.duplicate()
+	oito.append_array(grade.ATALHOS.slice(0, 2))
+	grade.monta(oito)
+	confere_quadros(grade, 8)

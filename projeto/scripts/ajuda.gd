@@ -6,10 +6,15 @@ signal abriu
 signal fechou
 
 const ATALHO: Key = KEY_H
+const COR_FECHAR_DESTAQUE: Color = Color(0.675, 0.196, 0.196, 1)
 
 func _ready() -> void:
 	$fundo.gui_input.connect(_clique_no_fundo)
-	$janela/fechar.pressed.connect(fecha)
+	var fechar: TextureButton = $janela/fechar
+	var cor: Color = fechar.self_modulate
+	fechar.pressed.connect(fecha)
+	fechar.mouse_entered.connect(func(): fechar.self_modulate = COR_FECHAR_DESTAQUE)
+	fechar.mouse_exited.connect(func(): fechar.self_modulate = cor)
 
 func abre() -> void:
 	if visible:
