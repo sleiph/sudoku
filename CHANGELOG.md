@@ -4,6 +4,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [v0.14] - 2026-12-30
+
 ### Adicionado
 - Painel de controle à direita do tabuleiro. Por enquanto só a ajuda funciona; desfazer, apagar, rascunho, teclado numérico, pausa e configurações aparecem apagados.
 - Ajuda com as regras e os atalhos do teclado, aberta pelo botão do painel ou pela tecla H e fechada com H, Esc, X ou um clique fora. O tempo para enquanto ela está aberta (#12).
