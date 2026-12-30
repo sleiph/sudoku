@@ -30,6 +30,8 @@
 [ext_resource type="Texture2D" uid="uid://n7auqrs6p70b" path="res://assets/sprites/botoes/botao_20.png" id="24_lbn2j"]
 [ext_resource type="Texture2D" uid="uid://dfj230f0nd8px" path="res://assets/sprites/botoes/botao_19.png" id="25_g1ido"]
 
+[ext_resource type="PackedScene" path="res://cenas/resumo.tscn" id="26_resumo"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_rgbte"]
 font = ExtResource("9_q4rgk")
 font_size = 36
@@ -154,6 +156,17 @@ vertical_alignment = 2
 autowrap_mode = 3
 text_direction = 1
 language = "pt_BR"
+
+[node name="partidas" type="Node2D" parent="."]
+position = Vector2(108, 288)
+
+[node name="1" parent="partidas" instance=ExtResource("26_resumo")]
+
+[node name="2" parent="partidas" instance=ExtResource("26_resumo")]
+position = Vector2(144, 0)
+
+[node name="3" parent="partidas" instance=ExtResource("26_resumo")]
+position = Vector2(288, 0)
 
 [node name="botoes" type="Node2D" parent="." unique_id=696402721]
 position = Vector2(324, 528)

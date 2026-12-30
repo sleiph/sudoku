@@ -18,6 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://chbohhonb2bwe" path="res://assets/sprites/numeros/8.png" id="11_vcet8"]
 [ext_resource type="Texture2D" uid="uid://csaicqh8skobg" path="res://assets/sprites/numeros/9.png" id="12_s33dc"]
 [ext_resource type="Script" uid="uid://bxgnbbrrupo17" path="res://scripts/tempo.gd" id="13_tempo"]
+[ext_resource type="PackedScene" uid="uid://djjscxfuws8b1" path="res://cenas/fim.tscn" id="14_fim"]
+[ext_resource type="PackedScene" path="res://cenas/painel.tscn" id="15_painel"]
+[ext_resource type="PackedScene" path="res://cenas/ajuda.tscn" id="16_ajuda"]
 
 [node name="jogo" type="Node2D" unique_id=724118437]
 visible = false
@@ -55,7 +58,7 @@ script = ExtResource("3_i568i")
 
 [node name="tempo" type="Node2D" parent="interface" unique_id=1423132139]
 modulate = Color(0.188235, 0.0941176, 0.188235, 1)
-position = Vector2(300, 21)
+position = Vector2(275, 21)
 script = ExtResource("13_tempo")
 
 [node name="completos" type="Node2D" parent="interface" unique_id=1192913833]
@@ -533,3 +536,16 @@ offset_right = 651.0
 offset_bottom = 651.0
 mouse_filter = 2
 color = Color(0.52, 0.35, 0.36, 1)
+
+[node name="painel" parent="." instance=ExtResource("15_painel")]
+position = Vector2(723, 0)
+
+[node name="ajuda" parent="." instance=ExtResource("16_ajuda")]
+visible = false
+z_index = 9
+position = Vector2(-72, -96)
+
+[node name="fim" parent="." unique_id=816518763 instance=ExtResource("14_fim")]
+visible = false
+z_index = 10
+position = Vector2(-72, -96)

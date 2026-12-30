@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ajuda.gd" id="1_ajuda"]
+[ext_resource type="FontFile" uid="uid://byu824l5e11es" path="res://assets/fontes/VT323-Regular.ttf" id="2_fonte"]
+[ext_resource type="Script" path="res://scripts/janela_ajuda.gd" id="3_janela"]
+[ext_resource type="Script" path="res://scripts/atalhos.gd" id="4_atalhos"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/X.png" id="5_x"]
+
+[sub_resource type="FontVariation" id="FontVariation_ajuda"]
+base_font = ExtResource("2_fonte")
+opentype_features = {
+1818847073: 0
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_secao"]
+font = SubResource("FontVariation_ajuda")
+font_size = 48
+font_color = Color(0.675, 0.196, 0.196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_texto"]
+font = SubResource("FontVariation_ajuda")
+font_size = 32
+font_color = Color(0.188235, 0.0941176, 0.188235, 1)
+
+[node name="ajuda" type="Node2D"]
+script = ExtResource("1_ajuda")
+
+[node name="fundo" type="ColorRect" parent="."]
+offset_left = -4096.0
+offset_top = -4096.0
+offset_right = 5032.0
+offset_bottom = 4888.0
+color = Color(0.06, 0.03, 0.08, 0.7)
+
+[node name="janela" type="Control" parent="."]
+offset_left = 72.0
+offset_top = 96.0
+offset_right = 723.0
+offset_bottom = 747.0
+script = ExtResource("3_janela")
+papel = Color(0.965, 0.957, 0.918, 1)
+
+[node name="fechar" type="TextureButton" parent="janela"]
+self_modulate = Color(0.52, 0.35, 0.36, 1)
+texture_filter = 1
+offset_left = 578.0
+offset_top = 2.0
+offset_right = 602.0
+offset_bottom = 26.0
+scale = Vector2(3, 3)
+tooltip_text = "Fechar (H ou Esc)"
+focus_mode = 0
+texture_normal = ExtResource("5_x")
+
+[node name="como_jogar" type="Label" parent="janela"]
+offset_left = 48.0
+offset_top = 33.0
+offset_right = 558.0
+offset_bottom = 87.0
+text = "Como jogar"
+label_settings = SubResource("LabelSettings_secao")
+
+[node name="regras" type="Label" parent="janela"]
+offset_left = 48.0
+offset_top = 108.0
+offset_right = 620.0
+offset_bottom = 188.0
+text = "Cada linha, coluna e quadrado 3x3 deve ter os números de 1 a 9, sem se repetir."
+label_settings = SubResource("LabelSettings_texto")
+autowrap_mode = 3
+
+[node name="titulo_atalhos" type="Label" parent="janela"]
+offset_left = 36.0
+offset_top = 237.0
+offset_right = 615.0
+offset_bottom = 291.0
+text = "Atalhos do teclado"
+label_settings = SubResource("LabelSettings_secao")
+
+[node name="atalhos" type="Control" parent="janela"]
+offset_left = 36.0
+offset_top = 303.0
+offset_right = 615.0
+offset_bottom = 627.0
+mouse_filter = 2
+script = ExtResource("4_atalhos")
+texto = SubResource("LabelSettings_texto")

@@ -4,7 +4,6 @@ extends SceneTree
 ##   godot --headless --path projeto -s res://tests/run_tests.gd
 
 const PASTA: String = "res://tests"
-const CENA_PRINCIPAL: String = "res://cenas/ontqsu.tscn"
 const LIMITE_SEGUNDOS: float = 120.0
 const SEMENTE: int = 1234
 
@@ -73,18 +72,16 @@ func roda_arquivo(arquivo: String) -> void:
 			await roda_teste(script, metodo.name)
 
 
-# Cada teste começa com o jogo recém-aberto e a mesma semente aleatória.
+# Cada teste começa com o jogo recém-aberto, sem histórico e com a mesma semente aleatória.
 func roda_teste(script: GDScript, nome: String) -> void:
 	total += 1
 	captura.erros.clear()
 	seed(SEMENTE)
 
 	var caso: RefCounted = script.new()
-	var cena: PackedScene = load(CENA_PRINCIPAL)
 	caso.arvore = self
-	caso.raiz = cena.instantiate()
-	root.add_child(caso.raiz)
-	await process_frame
+	caso.apaga_historico()
+	await caso.abre()
 
 	await caso.call(nome)
 
@@ -94,7 +91,11 @@ func roda_teste(script: GDScript, nome: String) -> void:
 	if caso.checagens == 0:
 		problemas.push_back("o teste não checou nada")
 
+	# Um teste pode terminar dentro de um sinal da própria cena, e liberá-la
+	# ali derruba o motor. No quadro seguinte o sinal já acabou.
+	await process_frame
 	caso.raiz.free()
+	caso.apaga_historico()
 
 	if problemas.is_empty():
 		print("  ok      " + nome)
