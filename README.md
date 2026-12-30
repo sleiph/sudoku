@@ -3,6 +3,11 @@
 Jogo de sudoku criado pra aprender a usar o godot, algoritmo usado pra criar a matriz de números, copiado do https://www.geeksforgeeks.org/program-sudoku-generator/
 
 
+## Como contribuir
+
+Vai pegar uma tarefa? Crie a sua branch a partir da branch da próxima versão (atualmente `v0-14`), não da `main`. O passo a passo está no [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
 ## Como subir o projeto web
 
 ```shell
