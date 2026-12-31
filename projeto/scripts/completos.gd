@@ -26,6 +26,13 @@ func reinicia() -> void:
 func add_certo(n: int) -> void:
 	completos[n] = completos[n]+1
 
+# Desfaz um acerto, e o número deixa de estar completo se estava.
+func tira_certo(n: int) -> void:
+	if checa_completo(n):
+		numeros[n].visible = false
+		terminados = terminados - 1
+	completos[n] = completos[n]-1
+
 func checa_completo(n: int) -> bool:
 	return completos[n] == 9
 

@@ -43,7 +43,9 @@ func input_principal(ev: InputEventKey) -> void:
 	
 	if input > 0:
 		if (checa_input(input)):
+			var antes: Dictionary = retrato()
 			preenche_valor(input)
+			jogo.registra_jogada(self, antes)
 			jogo.acerto(input)
 		else:
 			jogo.dano()
@@ -55,11 +57,13 @@ func get_input(ev: InputEventKey) -> int:
 
 func input_notas(ev: InputEventKey) -> void:
 	var input: int = get_input(ev)
+	var antes: Dictionary = retrato()
 	
 	if input > 0:
 		$notas.toggle_nota(input)
 	if input == -1:
 		$notas.remove_notas()
+	jogo.registra_jogada(self, antes)
 
 func carregar_nodo(numero: int, v: bool, vizinhos: Array[NodePath], sequencia: Array[NodePath], nodo_jogo: Node) -> void:
 	n = numero
@@ -93,6 +97,19 @@ func preenche_valor(valor: int) -> void:
 		$notas.remove_notas()
 		visivel = true
 		$variavel.set_visivel(true)
+
+# O que o jogador pode mudar na célula, pra desfazer depois.
+func retrato() -> Dictionary:
+	return {"visivel": visivel, "notas": $notas.marcadas()}
+
+func restaura(retrato_antigo: Dictionary) -> void:
+	visivel = retrato_antigo.visivel
+	editavel = not visivel
+	$variavel.set_visivel(visivel)
+	$notas.restaura(retrato_antigo.notas)
+
+func seleciona() -> void:
+	$estado.grab_focus()
 
 func preenche_vizinhos(vizinhos: Array[NodePath]) -> void:
 	$estado.focus_neighbor_left = vizinhos[0]

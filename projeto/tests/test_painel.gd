@@ -121,9 +121,7 @@ func confere_quadros(grade: Control, quantidade: int) -> void:
 
 func test_atalhos_se_arrumam_ate_oito_quadros() -> void:
 	var grade: Control = ajuda().get_node("janela/atalhos")
-	confere_quadros(grade, 6)
-
-	var oito: Array[Dictionary] = grade.ATALHOS.duplicate()
-	oito.append_array(grade.ATALHOS.slice(0, 2))
-	grade.monta(oito)
 	confere_quadros(grade, 8)
+
+	grade.monta(grade.ATALHOS.slice(0, 6))
+	confere_quadros(grade, 6)

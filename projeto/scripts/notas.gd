@@ -18,5 +18,13 @@ func remove_notas() -> void:
 		nota.set_visivel(false)
 	visibilidades = [false,false,false,false,false,false,false,false,false]
 
+func marcadas() -> Array[bool]:
+	return visibilidades.duplicate()
+
+func restaura(marcas: Array[bool]) -> void:
+	visibilidades = marcas.duplicate()
+	for i in notas.size():
+		notas[i].set_visivel(visibilidades[i])
+
 func cor_numero(n: int) -> Color:
 	return modulate * notas[n-1].self_modulate

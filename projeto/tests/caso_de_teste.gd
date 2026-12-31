@@ -100,11 +100,12 @@ func fundo(i: int, j: int) -> String:
 
 
 # Aperta e solta uma tecla, passando pelo mesmo caminho de input do jogo.
-func tecla(codigo: Key, ctrl: bool = false) -> void:
+func tecla(codigo: Key, ctrl: bool = false, shift: bool = false) -> void:
 	for apertada in [true, false]:
 		var evento: InputEventKey = InputEventKey.new()
 		evento.keycode = codigo
 		evento.ctrl_pressed = ctrl
+		evento.shift_pressed = shift
 		evento.pressed = apertada
 		arvore.root.push_input(evento)
 

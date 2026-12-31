@@ -13,6 +13,8 @@ const ATALHOS: Array[Dictionary] = [
 	{"nome": "ajuda", "teclas": [["H"]]},
 	{"nome": "próxima/\nanterior", "teclas": [["TAB"], ["SHIFT"]]},
 	{"nome": "limpar\nrascunho", "teclas": [["DEL"], ["CTRL"]]},
+	{"nome": "desfazer", "teclas": [["Z"], ["CTRL"]]},
+	{"nome": "refazer", "teclas": [["Z"], ["CTRL"], ["SHIFT"]]},
 	{"nome": "fechar", "teclas": [["ESC"]]},
 ]
 
@@ -57,7 +59,7 @@ func monta(atalhos: Array[Dictionary]) -> void:
 
 func _monta_teclas(quadro: Control, linhas: Array) -> void:
 	# Quanto mais linhas, menor a tecla de um só caractere.
-	var lado: float = 57.0 if linhas.size() == 1 else (33.0 if linhas.size() == 2 else 24.0)
+	var lado: float = [57.0, 33.0, 27.0, 24.0][linhas.size() - 1]
 	var tamanhos: Array[Vector2] = []
 	var vaos: Array[float] = []
 	var altura: float = 0.0

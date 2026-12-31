@@ -13,6 +13,8 @@ body { margin: 0; min-height: 100vh; }
   margin-inline: auto;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding-block: 16px;
 }
 .header {
   min-height: 88px;
@@ -30,7 +32,8 @@ body { margin: 0; min-height: 100vh; }
 }
 .header p, footer { color: #a7abb5; font-size: .9rem; }
 .game-card {
-  width: min(100%, 698px);
+  /* O jogo tem 1086x792. Em telas baixas o quadro encolhe pra caber sem rolagem. */
+  width: min(100%, 1088px, (100vh - 90px) * 1086 / 792 + 2px);
   align-self: center;
   overflow: hidden;
   border: 1px solid #30343d;
@@ -60,7 +63,7 @@ button:hover { background: #323743; }
 button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
 .game-frame {
   width: 100%;
-  aspect-ratio: 29 / 33;
+  aspect-ratio: 1086 / 792;
   min-height: 0;
   background: #000;
 }
@@ -72,6 +75,5 @@ footer { padding: 20px 4px; text-align: center; }
   .header { min-height: 68px; padding-inline: 16px; }
   .header p { font-size: .8rem; }
   .game-card { border-radius: 0; border-inline: 0; }
-  .game-frame { min-height: min(70vh, 520px); aspect-ratio: 29 / 33; }
   footer { padding-inline: 16px; }
 }

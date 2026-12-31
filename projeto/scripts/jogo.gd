@@ -3,6 +3,8 @@ extends Node
 
 signal partida_terminada(nome_dificuldade: String, n_vidas: int, segundos: float)
 
+const Historico: GDScript = preload("res://scripts/historico.gd")
+
 @onready var vidas: Node = get_node("interface/vidas")
 
 @onready var completos: Node = get_node("interface/completos")
@@ -29,11 +31,13 @@ var srn: int = 0
 var n_selec: int = 0
 var dificuldade: String = ""
 var animacao_tempo: Tween = null
+var historico: Historico = Historico.new()
 
 func _ready() -> void:
 	monta_grade()
 	fim.continuar.connect(volta_ao_menu)
 	painel.ajuda_pedida.connect(ajuda.abre)
+	painel.desfazer_pedido.connect(desfaz)
 	# O tempo não conta enquanto o jogador lê a ajuda.
 	ajuda.abriu.connect(tempo.para)
 	ajuda.fechou.connect(tempo.continua)
@@ -54,6 +58,7 @@ func comeca_jogo(tamanho: int, faltantes: int, nome_dificuldade: String) -> void
 	inicia_tabuleiro(tamanho, faltantes)
 	popula_nodos()
 	checa_completos()
+	limpa_historico()
 	tempo.inicia()
 
 func inicia_arrays() -> void:
@@ -196,6 +201,8 @@ func vitoria() -> void:
 # Quem venceu também continua vendo as vidas que sobraram.
 func termina_jogo(venceu: bool) -> void:
 	tempo.para()
+	# Partida terminada não se desfaz.
+	limpa_historico()
 	for nodo in nodos:
 		nodo.trava()
 	tempo.z_index = fim.z_index + 1
@@ -239,6 +246,50 @@ func checa_completos() -> void:
 				completos.add_certo(linhas[i][j]-1)
 				if completos.checa_completo(linhas[i][j]-1):
 					completos.set_completo(linhas[i][j]-1)
+
+# Ctrl+Z desfaz e Ctrl+Shift+Z refaz. Com a ajuda aberta a tecla nem chega aqui.
+func _unhandled_key_input(ev: InputEvent) -> void:
+	var tecla := ev as InputEventKey
+	if tecla == null or not tecla.pressed or tecla.keycode != KEY_Z:
+		return
+	if not tecla.ctrl_pressed or tecla.alt_pressed or tecla.meta_pressed:
+		return
+	get_viewport().set_input_as_handled()
+	if tecla.shift_pressed:
+		refaz()
+	else:
+		desfaz()
+
+func registra_jogada(nodo: Node, antes: Dictionary) -> void:
+	historico.registra(nodo, antes, nodo.retrato())
+	painel.permite_desfazer(historico.pode_desfazer())
+
+func limpa_historico() -> void:
+	historico.limpa()
+	painel.permite_desfazer(false)
+
+func desfaz() -> void:
+	var jogada: Dictionary = historico.desfaz()
+	if not jogada.is_empty():
+		volta_celula(jogada.nodo, jogada.antes)
+
+func refaz() -> void:
+	var jogada: Dictionary = historico.refaz()
+	if not jogada.is_empty():
+		volta_celula(jogada.nodo, jogada.depois)
+
+# Deixa a célula como no retrato e a seleciona, pra mostrar o que mudou.
+func volta_celula(nodo: Node, retrato: Dictionary) -> void:
+	var preenchida: bool = nodo.visivel
+	nodo.restaura(retrato)
+	painel.permite_desfazer(historico.pode_desfazer())
+	nodo.seleciona()
+	# A célula pode já estar selecionada, e aí o destaque não se atualiza sozinho.
+	tipo_selec(nodo.n if nodo.visivel else 0)
+	if preenchida and not nodo.visivel:
+		completos.tira_certo(nodo.n-1)
+	elif nodo.visivel and not preenchida:
+		acerto(nodo.n)
 
 func tipo_selec(s: int) -> void:
 	n_selec = s
