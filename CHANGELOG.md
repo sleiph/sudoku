@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Adicionado
+- Desfazer (Ctrl+Z ou o botão do painel) e refazer (Ctrl+Shift+Z) as jogadas da partida, tanto números quanto rascunhos. Um erro não é desfeito: a vida perdida não volta (#7).
+
 ## [v0.14] - 2026-12-30
 
 ### Adicionado
