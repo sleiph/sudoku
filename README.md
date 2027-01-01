@@ -5,7 +5,7 @@ Jogo de sudoku criado pra aprender a usar o godot, algoritmo usado pra criar a m
 
 ## Como contribuir
 
-Vai pegar uma tarefa? Crie a sua branch a partir da branch da próxima versão (atualmente `v0-14`), não da `main`. O passo a passo está no [CONTRIBUTING.md](CONTRIBUTING.md).
+Vai pegar uma tarefa? Crie a sua branch a partir da branch da próxima versão (exemplo `v0-15`), não da `main`. O passo a passo está no [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
 ## Como subir o projeto web
@@ -35,8 +35,8 @@ Pra criar um teste, adicione uma função `test_*` num arquivo `tests/test_*.gd`
 
 ## Fontes
 
-Título e Jogo - Feita à mão
-Subtítulo - [VT323](https://fonts.google.com/specimen/VT323)
+- Títulos, Jogo e interface: Feita à mão
+- outros textos: [VT323](https://fonts.google.com/specimen/VT323)
 
 
 ## Tamanho da Tela
