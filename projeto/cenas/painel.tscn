@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/painel/apagar_pressionado.png" id="apagar_pressionado"]
 [ext_resource type="Texture2D" path="res://assets/sprites/painel/apagar_destaque.png" id="apagar_destaque"]
 [ext_resource type="Texture2D" path="res://assets/sprites/painel/rascunho_normal.png" id="rascunho_normal"]
-[ext_resource type="Texture2D" path="res://assets/sprites/painel/rascunho_pressionado.png" id="rascunho_pressionado"]
 [ext_resource type="Texture2D" path="res://assets/sprites/painel/rascunho_destaque.png" id="rascunho_destaque"]
 [ext_resource type="Texture2D" path="res://assets/sprites/painel/pausa_normal.png" id="pausa_normal"]
 [ext_resource type="Texture2D" path="res://assets/sprites/painel/pausa_pressionado.png" id="pausa_pressionado"]
@@ -30,6 +29,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/numeros/9.png" id="num9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/nodo/fundo_nodo_d.png" id="tecla"]
 [ext_resource type="Texture2D" path="res://assets/sprites/nodo/frame.png" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nodo/fundo_nodo_a.png" id="tecla_destaque"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nodo/fundo_nodo_c.png" id="tecla_pressionada"]
 
 [node name="painel" type="Node2D"]
 script = ExtResource("script")
@@ -56,7 +57,7 @@ offset_top = 76.0
 offset_right = 99.0
 offset_bottom = 97.0
 scale = Vector2(3, 3)
-tooltip_text = "Apagar (em breve)"
+tooltip_text = "Apagar rascunhos (Del)"
 focus_mode = 0
 texture_normal = ExtResource("apagar_normal")
 texture_pressed = ExtResource("apagar_pressionado")
@@ -70,10 +71,11 @@ offset_top = 76.0
 offset_right = 177.0
 offset_bottom = 97.0
 scale = Vector2(3, 3)
-tooltip_text = "Rascunho (em breve)"
+tooltip_text = "Modo rascunho (Ctrl)"
+toggle_mode = true
 focus_mode = 0
 texture_normal = ExtResource("rascunho_normal")
-texture_pressed = ExtResource("rascunho_pressionado")
+texture_pressed = ExtResource("rascunho_destaque")
 texture_hover = ExtResource("rascunho_destaque")
 
 [node name="pausa" type="TextureButton" parent="."]
@@ -128,9 +130,10 @@ offset_top = 0.0
 offset_right = 24.0
 offset_bottom = 24.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 7 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/7"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -149,9 +152,10 @@ offset_top = 0.0
 offset_right = 96.0
 offset_bottom = 24.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 8 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/8"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -170,9 +174,10 @@ offset_top = 0.0
 offset_right = 168.0
 offset_bottom = 24.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 9 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/9"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -191,9 +196,10 @@ offset_top = 72.0
 offset_right = 24.0
 offset_bottom = 96.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 4 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/4"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -212,9 +218,10 @@ offset_top = 72.0
 offset_right = 96.0
 offset_bottom = 96.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 5 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/5"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -233,9 +240,10 @@ offset_top = 72.0
 offset_right = 168.0
 offset_bottom = 96.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 6 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/6"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -254,9 +262,10 @@ offset_top = 144.0
 offset_right = 24.0
 offset_bottom = 168.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 1 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/1"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -275,9 +284,10 @@ offset_top = 144.0
 offset_right = 96.0
 offset_bottom = 168.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 2 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/2"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
@@ -296,9 +306,10 @@ offset_top = 144.0
 offset_right = 168.0
 offset_bottom = 168.0
 scale = Vector2(3, 3)
-tooltip_text = "Número 3 (em breve)"
 focus_mode = 0
 texture_normal = ExtResource("tecla")
+texture_pressed = ExtResource("tecla_pressionada")
+texture_hover = ExtResource("tecla_destaque")
 
 [node name="frame" type="Sprite2D" parent="teclado/3"]
 self_modulate = Color(0.65, 0.45, 0.47, 1)
