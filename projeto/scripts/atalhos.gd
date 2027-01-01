@@ -9,12 +9,12 @@ const MOLDURA: GDScript = preload("res://scripts/moldura.gd")
 # "teclas" são as linhas de teclas, de cima pra baixo. "^", "<", "v" e ">" viram setas.
 const ATALHOS: Array[Dictionary] = [
 	{"nome": "navegar no\ntabuleiro", "teclas": [["^"], ["<", "v", ">"]]},
-	{"nome": "preencher/\nrascunho", "teclas": [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"], ["CTRL"]]},
-	{"nome": "ajuda", "teclas": [["H"]]},
+	{"nome": "preencher", "teclas": [["7", "8", "9"], ["4", "5", "6"], ["1", "2", "3"]]},
+	{"nome": "modo\nrascunho", "teclas": [["CTRL"]]},
+	{"nome": "limpar\nrascunho", "teclas": [["DEL"]]},
 	{"nome": "próxima/\nanterior", "teclas": [["TAB"], ["SHIFT"]]},
-	{"nome": "limpar\nrascunho", "teclas": [["DEL"], ["CTRL"]]},
-	{"nome": "desfazer", "teclas": [["Z"], ["CTRL"]]},
-	{"nome": "refazer", "teclas": [["Z"], ["CTRL"], ["SHIFT"]]},
+	{"nome": "desfazer/\nrefazer", "teclas": [["Z"], ["CTRL"], ["SHIFT"]]},
+	{"nome": "ajuda", "teclas": [["H"]]},
 	{"nome": "fechar", "teclas": [["ESC"]]},
 ]
 
@@ -65,7 +65,8 @@ func _monta_teclas(quadro: Control, linhas: Array) -> void:
 	var altura: float = 0.0
 	for i in linhas.size():
 		var palavra: bool = linhas.size() > 1 and linhas[i][0].length() > 1
-		tamanhos.push_back(Vector2(75, 27) if palavra else Vector2(lado, lado))
+		var largo: float = 90.0 if linhas[i][0].length() > 3 else lado
+		tamanhos.push_back(Vector2(75, 27) if palavra else Vector2(largo, lado))
 		# As teclas numéricas são coladas, dividindo a borda como as células.
 		var colada: bool = i > 0 and linhas[i][0].is_valid_int() and linhas[i - 1][0].is_valid_int()
 		vaos.push_back(0.0 if i == 0 else (-PIXEL if colada else PIXEL * (2 if palavra else 1)))

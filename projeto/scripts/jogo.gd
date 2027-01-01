@@ -32,12 +32,16 @@ var n_selec: int = 0
 var dificuldade: String = ""
 var animacao_tempo: Tween = null
 var historico: Historico = Historico.new()
+# Verdadeiro enquanto o Ctrl está apertado e ainda pode contar como um toque.
+var toque_ctrl: bool = false
 
 func _ready() -> void:
 	monta_grade()
 	fim.continuar.connect(volta_ao_menu)
 	painel.ajuda_pedida.connect(ajuda.abre)
 	painel.desfazer_pedido.connect(desfaz)
+	painel.numero_pedido.connect(joga_na_selecionada)
+	painel.apagar_pedido.connect(apaga_selecionada)
 	# O tempo não conta enquanto o jogador lê a ajuda.
 	ajuda.abriu.connect(tempo.para)
 	ajuda.fechou.connect(tempo.continua)
@@ -52,6 +56,7 @@ func comeca_jogo(tamanho: int, faltantes: int, nome_dificuldade: String) -> void
 	dificuldade = nome_dificuldade
 	ajuda.fecha()
 	esconde_fim()
+	painel.desliga_rascunho()
 	inicia_arrays()
 	vidas.carrega_vidas()
 	completos.reinicia()
@@ -260,6 +265,31 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	else:
 		desfaz()
 
+# Um toque no Ctrl liga e desliga o rascunho. Só vale se nada mais foi apertado
+# enquanto ele estava embaixo, senão um Ctrl+Z também trocaria o modo. Usa _input
+# porque as setas e o Tab não chegam ao _unhandled_key_input.
+func _input(ev: InputEvent) -> void:
+	var clique := ev as InputEventMouseButton
+	if clique != null and clique.pressed:
+		toque_ctrl = false
+	var tecla := ev as InputEventKey
+	if tecla == null or tecla.echo:
+		return
+	if tecla.keycode != KEY_CTRL:
+		if tecla.pressed:
+			toque_ctrl = false
+	elif tecla.pressed:
+		toque_ctrl = not (tecla.shift_pressed or tecla.alt_pressed or tecla.meta_pressed)
+	elif toque_ctrl:
+		toque_ctrl = false
+		if not menu_node.visible and not fim.visible:
+			painel.alterna_rascunho()
+
+# Trocando de janela ou de aba com o Ctrl apertado, o que vier depois não é um toque.
+func _notification(aviso: int) -> void:
+	if aviso in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		toque_ctrl = false
+
 func registra_jogada(nodo: Node, antes: Dictionary) -> void:
 	historico.registra(nodo, antes, nodo.retrato())
 	painel.permite_desfazer(historico.pode_desfazer())
@@ -290,6 +320,27 @@ func volta_celula(nodo: Node, retrato: Dictionary) -> void:
 		completos.tira_certo(nodo.n-1)
 	elif nodo.visivel and not preenchida:
 		acerto(nodo.n)
+
+# A célula com o foco, ou null. Os botões do painel não tiram o foco dela.
+func celula_selecionada() -> Node:
+	for nodo in nodos:
+		if nodo.pressed:
+			return nodo
+	return null
+
+func em_rascunho() -> bool:
+	return painel.em_rascunho()
+
+func joga_na_selecionada(numero: int) -> void:
+	var nodo: Node = celula_selecionada()
+	if nodo:
+		nodo.joga(numero, em_rascunho())
+
+# Apaga os rascunhos da célula, com o modo de rascunho ligado ou não.
+func apaga_selecionada() -> void:
+	var nodo: Node = celula_selecionada()
+	if nodo:
+		nodo.joga(-1, true)
 
 func tipo_selec(s: int) -> void:
 	n_selec = s

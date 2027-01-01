@@ -52,7 +52,7 @@ horizontal_alignment = 1
 offset_top = 576.0
 offset_right = 1086.0
 offset_bottom = 624.0
-text = "Enter para jogar novamente"
+text = "Enter pra voltar pro menu"
 label_settings = SubResource("LabelSettings_aviso")
 horizontal_alignment = 1
 

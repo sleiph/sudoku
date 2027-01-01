@@ -31,37 +31,40 @@ func _on_estado_focus_exited() -> void:
 
 func _unhandled_key_input(ev: InputEvent) -> void:
 	var tecla := ev as InputEventKey
-	if tecla == null or not editavel or not pressed or not tecla.is_released():
+	if tecla == null or not pressed or not tecla.is_released():
 		return
-	if tecla.ctrl_pressed:
-		input_notas(tecla)
-	else:
-		input_principal(tecla)
+	joga(get_input(tecla), tecla.ctrl_pressed or jogo.em_rascunho())
 
-func input_principal(ev: InputEventKey) -> void:
-	var input: int = get_input(ev)
-	
-	if input > 0:
-		if (checa_input(input)):
-			var antes: Dictionary = retrato()
-			preenche_valor(input)
-			jogo.registra_jogada(self, antes)
-			jogo.acerto(input)
-		else:
-			jogo.dano()
+# Número de 1 a 9, ou -1 pra apagar, vindo do teclado ou do painel.
+func joga(input: int, rascunho: bool) -> void:
+	if not editavel or input == 0:
+		return
+	# Apagar só vale pros rascunhos: um número certo sai desfazendo a jogada.
+	if rascunho or input < 0:
+		input_notas(input)
+	else:
+		input_principal(input)
+
+func input_principal(input: int) -> void:
+	if (checa_input(input)):
+		var antes: Dictionary = retrato()
+		preenche_valor(input)
+		jogo.registra_jogada(self, antes)
+		jogo.acerto(input)
+	else:
+		jogo.dano()
 
 func get_input(ev: InputEventKey) -> int:
 	if ev.keycode in [KEY_DELETE, KEY_BACKSPACE]:
 		return -1
 	return TECLAS_NUMEROS.get(ev.keycode, 0)
 
-func input_notas(ev: InputEventKey) -> void:
-	var input: int = get_input(ev)
+func input_notas(input: int) -> void:
 	var antes: Dictionary = retrato()
 	
 	if input > 0:
 		$notas.toggle_nota(input)
-	if input == -1:
+	else:
 		$notas.remove_notas()
 	jogo.registra_jogada(self, antes)
 

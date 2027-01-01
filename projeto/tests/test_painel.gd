@@ -14,13 +14,15 @@ func tempo() -> Node:
 	return jogo.get_node("interface/tempo")
 
 
-func test_so_a_ajuda_esta_ativa_no_painel() -> void:
+func test_so_o_que_funciona_fica_ativo_no_painel() -> void:
 	comeca()
-	checa(not botao("ajuda").disabled, "o botão de ajuda está desativado")
-	for nome in ["desfazer", "apagar", "rascunho", "pausa", "config"]:
-		checa(botao(nome).disabled, nome + " deveria estar desativado")
+	for nome in ["ajuda", "apagar", "rascunho"]:
+		checa(not botao(nome).disabled, nome + " está desativado")
 	for numero in range(1, 10):
-		checa(botao("teclado/%d" % numero).disabled, "a tecla %d deveria estar desativada" % numero)
+		checa(not botao("teclado/%d" % numero).disabled, "a tecla %d está desativada" % numero)
+	# Desfazer só acende depois da primeira jogada.
+	for nome in ["desfazer", "pausa", "config"]:
+		checa(botao(nome).disabled, nome + " deveria estar desativado")
 
 
 func test_botao_abre_e_x_fecha_sem_perder_a_selecao() -> void:

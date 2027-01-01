@@ -5,6 +5,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- Dá pra jogar só com o mouse: o teclado numérico do painel preenche a célula selecionada, o lápis liga o modo rascunho (que também vale pro teclado físico) e a borracha apaga os rascunhos da célula (#3).
+- Um toque no Ctrl liga e desliga o modo rascunho, sem precisar segurar a tecla, e Delete ou Backspace apagam os rascunhos sozinhos. Segurar Ctrl junto do número continua anotando um rascunho.
 - Desfazer (Ctrl+Z ou o botão do painel) e refazer (Ctrl+Shift+Z) as jogadas da partida, tanto números quanto rascunhos. Um erro não é desfeito: a vida perdida não volta (#7).
 
 ## [v0.14] - 2026-12-30
@@ -12,7 +14,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### Adicionado
 - Painel de controle à direita do tabuleiro. Por enquanto só a ajuda funciona; desfazer, apagar, rascunho, teclado numérico, pausa e configurações aparecem apagados.
 - Ajuda com as regras e os atalhos do teclado, aberta pelo botão do painel ou pela tecla H e fechada com H, Esc, X ou um clique fora. O tempo para enquanto ela está aberta (#12).
-- Telas de vitória e derrota sobre o jogo terminado, com a dificuldade, o tempo, as vidas que sobraram (na vitória) e o aviso piscante "Enter para jogar novamente", que leva à tela inicial (#5).
+- Telas de vitória e derrota sobre o jogo terminado, com a dificuldade, o tempo, as vidas que sobraram (na vitória) e o aviso piscante "Enter pra voltar pro menu", que leva à tela inicial (#5).
 - Cada vida perdida aparece como um coração partido no lugar do coração cheio (#24).
 - A tela inicial mostra as três últimas partidas terminadas, com a dificuldade, as vidas que sobraram (três corações partidos na derrota) e o tempo. A mais recente fica à esquerda, embaixo do Q, e a lista continua salva depois de fechar o jogo (#20).
 
